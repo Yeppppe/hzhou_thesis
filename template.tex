@@ -62,17 +62,33 @@
   \iffieldundef{year}{\printurldate}{\printdate}%
   \usebibmacro{finentry}}
 
+
+% % 标点
+% \DeclareDelimFormat{comma}{，}
+% \DeclareDelimFormat{colon}{：}
+% \renewcommand{\bibopenparen}{（}
+% \renewcommand{\bibcloseparen}{）}
+
+% 题目-期刊：.
+\DeclareDelimFormat{titlejournaldelim}{\adddot}
+
+% 期刊信息：刊物名称. 年, 卷(期): 页码
 \renewbibmacro*{journal+issuetitle}{%
   \usebibmacro{journal}%
   \setunit{\adddot\space}%
-  \iffieldundef{series}
+  \printfield{year}%
+  \setunit{\addcomma\space}%
+  \printfield{volume}%
+  \iffieldundef{number}
     {}
-    {\newunit
-     \printfield{series}%
-     \setunit{\addspace}}%
-  \usebibmacro{issue+date}%
+    {\printtext[parens]{\printfield{number}}}%
   \setunit{\addcolon\space}%
-  \usebibmacro{issue}%
+  \printfield{pages}%
+}
+
+% 防止 article 驱动再次输出 pages
+\renewbibmacro*{note+pages}{%
+  \printfield{note}%
 }
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
