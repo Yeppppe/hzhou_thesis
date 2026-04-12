@@ -62,6 +62,19 @@
   \iffieldundef{year}{\printurldate}{\printdate}%
   \usebibmacro{finentry}}
 
+\renewbibmacro*{journal+issuetitle}{%
+  \usebibmacro{journal}%
+  \setunit{\adddot\space}%
+  \iffieldundef{series}
+    {}
+    {\newunit
+     \printfield{series}%
+     \setunit{\addspace}}%
+  \usebibmacro{issue+date}%
+  \setunit{\addcolon\space}%
+  \usebibmacro{issue}%
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \AtBeginDocument{
 \setlength{\abovedisplayskip}{1ex} % 设置公式前的垂直间距为零
@@ -82,39 +95,6 @@
 \usepackage{bm}		     % 数学公式中加粗宏包
 \usepackage{booktabs}  %用于绘制三线表
 
-
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% % 追加
-% \usepackage{etoolbox}
-% % 伪代码正文设为小四
-% \AtBeginEnvironment{algorithmic}{\fontsize{12pt}{18pt}\selectfont}
-% % 算法标题设为小四
-% \DeclareCaptionFont{algfont}{\fontsize{12pt}{18pt}\selectfont}
-% \newcommand{\algcaptionstrut}{\rule[-4pt]{0pt}{18pt}}
-% \DeclareCaptionFormat{algformat}{\algcaptionstrut#1#2#3}
-
-% \captionsetup[algorithm]{
-%     font=algfont,
-%     format=algformat,
-%     skip=2pt
-% }
-% % 行号设为小四
-% \algrenewcommand\alglinenumber[1]{\fontsize{12pt}{18pt}\selectfont #1:}
-
-% % 伪代码中文化
-% \renewcommand{\algorithmicrequire}{\textbf{输入:}}
-% \renewcommand{\algorithmicensure}{\textbf{输出:}}
-% \floatname{algorithm}{算法}
-
-% \DeclareBibliographyDriver{online}{%
-%   \printfield{note}% 网站名称
-%   \newunit\newblock
-%   \printfield{url}% 网址
-%   \newunit\newblock
-%   \printfield{urldate}% 访问时间
-%   \newunit\newblock
-% }
-%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newcommand{\topline}{\toprule[1.5pt]}	%三线表顶部线宽
 \newcommand{\bottomline}{\bottomrule[1.5pt]}	%三线表底部线宽
 \renewcommand{\contentsname}{\zihao{4}\bfseries{目录}}    %修改目录标题的样式，字体为四号，设置字体加粗
@@ -2558,7 +2538,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
 \begin{center}
 	\zihao{4}\bfseries{致谢}
 \end{center}
-\vspace{\baselineskip}
+\vspace{1em}
 \zihao{-4}{
 
 在硕士研究生阶段即将结束之际，谨以此文向所有关心、帮助和支持我的人表达最诚挚的感谢。
