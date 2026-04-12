@@ -520,7 +520,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{img/imu_acc.png}
-  \bicaption{IMU加速度测量原理\vspace{1ex}}{Measurement Principle of Acceleration for Inertial Sensors}
+  \bicaption{IMU加速度测量原理\vspace{1ex}}{Measurement principle of acceleration for inertial sensors}
   \label{fig:accelerometer_principle}
 \end{figure}
 
@@ -545,7 +545,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{img/imu_gyr.png}
-  \bicaption{IMU角速度测量原理\vspace{1ex}}{Angular Velocity Measurement Principle of IMU}
+  \bicaption{IMU角速度测量原理\vspace{1ex}}{Angular velocity measurement principle of IMU}
   \label{fig:gyro_principle}
 \end{figure}
 
@@ -566,7 +566,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{img/SLAM_Frame.png}
-  \bicaption{激光-惯性紧耦合SLAM系统框图\vspace{1ex}}{Block Diagram of LiDAR-Inertial Tightly Coupled SLAM System}
+  \bicaption{激光-惯性紧耦合SLAM系统框图\vspace{1ex}}{Block diagram of LiDAR-Inertial tightly coupled SLAM system}
   \label{fig:slam_framework}
 \end{figure}
 \subsubsection{数据预处理与同步关联}
@@ -591,7 +591,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.8\textwidth]{img/backward_propagation.png}
-  \bicaption{点云去畸变流程图\vspace{1ex}}{Flowchart of Point Cloud Distortion Correction}
+  \bicaption{点云去畸变流程图\vspace{1ex}}{Flowchart of point cloud distortion correction}
   \label{fig:Distortion_Correction}
 \end{figure}
 
@@ -608,7 +608,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{img/measure_data.png}
-  \bicaption{数据同步打包处理\vspace{1ex}}{Synchronous Data Packaging and Processing}
+  \bicaption{数据同步打包处理\vspace{1ex}}{Synchronous data packaging and processing}
   \label{fig:measure_data}
 \end{figure}
 
@@ -698,7 +698,7 @@ IMU前向传播模块在激光-惯性紧耦合LIO系统中具有两个重要作�
         \includegraphics[width=0.3\textwidth]{img/point_to_plane.png}
         \label{fig:point_to_plane}
     }
-    \bicaption{特征点残差构建示意图\vspace{1ex}}{Schematic Diagram of Feature Point Residual Construction}
+    \bicaption{特征点残差构建示意图\vspace{1ex}}{Schematic diagram of feature point residual construction}
     \label{fig:lidar_ranging3}
 \end{figure}
 如图\ref{fig:lidar_ranging3}为边缘特征点残差构建示意图，其残差定义为该点到其对应直线的垂直距离。设当前帧中的特征点$\mathbf{p}$经位姿变换后投影到全局坐标系得到$\mathbf{p}$，在局部地图中通过最近邻搜索找到若干共线点，利用主成分分析拟合得到直线方向向量$\mathbf{r}$及直线上一点$\mathbf{n}$。点到线距离可表示为：
@@ -770,7 +770,7 @@ IMU前向传播模块在激光-惯性紧耦合LIO系统中具有两个重要作�
         \includegraphics[width=0.3\textwidth]{img/all_map.png}
         \label{fig:global_map}
     }
-    \bicaption{地图构建过程示意图\vspace{1ex}}{Schematic Diagram of Map Construction Process}
+    \bicaption{地图构建过程示意图\vspace{1ex}}{Schematic diagram of map construction process}
     \label{fig:map_construction}
 \end{figure}
 
@@ -804,7 +804,7 @@ IMU前向传播模块在激光-惯性紧耦合LIO系统中具有两个重要作�
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/kdtree_construction.png}
-  \bicaption{KD树构建过程（二维示例）\vspace{1ex}}{KD-Tree Construction Process (2D Example)}
+  \bicaption{KD树构建过程（二维示例）\vspace{1ex}}{KD-Tree construction process (2D example)}
   \label{fig:kdtree_construction}
 \end{figure}
 KD树通过递归划分空间组织点云数据，三维场景下在$x$、$y$、$z$轴间循环选择分割维度。其优势是结构清晰、查询效率高，但构建阶段仍需$O(n\log n)$时间和$O(n)$存储开销。
@@ -814,7 +814,7 @@ KD树通过递归划分空间组织点云数据，三维场景下在$x$、$y$、
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/kdtree_search.png}
-  \bicaption{KD树搜索过程（二维示例）\vspace{1ex}}{KD-Tree Search Process (2D Example)}
+  \bicaption{KD树搜索过程（二维示例）\vspace{1ex}}{KD-Tree search process (2D example)}
   \label{fig:kdtree_search}
 \end{figure}
 在长期在线运行中，KD树存在两类主要瓶颈：其一，地图持续增长后常需重建或重平衡，维护开销高；其二，查询性能对点云分布敏感，非均匀场景下效率波动明显。上述问题共同限制了系统实时性，这也是后续采用增量式体素地图并引入快速剪枝策略的直接动因。
@@ -838,7 +838,7 @@ KD树通过递归划分空间组织点云数据，三维场景下在$x$、$y$、
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/traditional_iteration.png}
-  \bicaption{传统Gauss-Newton迭代收敛过程\vspace{1ex}}{Traditional Gauss-Newton Iteration Convergence Process}
+  \bicaption{传统Gauss-Newton迭代收敛过程\vspace{1ex}}{Traditional gauss-newton iteration convergence process}
   \label{fig:traditional_iteration}
 \end{figure}
 
@@ -859,7 +859,7 @@ KD树通过递归划分空间组织点云数据，三维场景下在$x$、$y$、
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/voxel_map_structure.png}
-  \bicaption{体素地图空间划分与点云组织结构\vspace{1ex}}{Voxel Map Spatial Partitioning and Point Cloud Organization}
+  \bicaption{体素地图空间划分与点云组织结构\vspace{1ex}}{Voxel map spatial partitioning and point cloud organization}
   \label{fig:voxel_map_structure}
 \end{figure}
 在算法底层库实现中，体素地图采用哈希表作为底层数据结构。以三维索引$\mathbf{i}$为键，体素内点集为值，构建映射关系。哈希函数设计为：
@@ -873,7 +873,7 @@ h(\mathbf{i}) = (i_x \cdot p_1 \oplus i_y \cdot p_2 \oplus i_z \cdot p_3) \bmod 
 \begin{figure}[H]
   \centering
   \includegraphics[width=1.0\textwidth]{img/voxel_map_incremental_update.png}
-  \bicaption{体素地图增量更新流程\vspace{1ex}}{Incremental Update Process of Voxel Map}
+  \bicaption{体素地图增量更新流程\vspace{1ex}}{Incremental update process of voxel map}
   \label{fig:voxel_map_update}
 \end{figure}
 
@@ -891,7 +891,7 @@ d_v = \|\mathbf{c}_v - \mathbf{p}_c\|_2\text{,}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.65\textwidth]{img/traditional_26_neighbor_search.png}
-  \bicaption{传统26邻域搜索示意图\vspace{1ex}}{Traditional 26-Neighbor Search Illustration}
+  \bicaption{传统26邻域搜索示意图\vspace{1ex}}{Traditional 26-neighbor search illustration}
   \label{fig:traditional_neighbor_search}
 \end{figure}
 
@@ -922,7 +922,7 @@ b_{\max,k}, & \text{if } q_k > b_{\max,k}
 \begin{figure}[H]
   \centering
   \includegraphics[width=1.0\textwidth]{img/sphere_voxel_intersection.png}
-  \bicaption{球体-体素相交判定几何示意图\vspace{1ex}}{Geometric Illustration of Sphere-Voxel Intersection Test}
+  \bicaption{球体-体素相交判定几何示意图\vspace{1ex}}{Geometric illustration of sphere-voxel intersection test}
   \label{fig:sphere_voxel_intersection}
 \end{figure}
 
@@ -951,7 +951,7 @@ b_{\max,k}, & \text{if } q_k > b_{\max,k}
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.9\textwidth]{img/pruning_strategy_comparison.png}
-  \bicaption{剪枝策略前后邻域访问对比\vspace{1ex}}{Comparison of Neighborhood Access Before and After Pruning}
+  \bicaption{剪枝策略前后邻域访问对比\vspace{1ex}}{Comparison of neighborhood access before and after pruning}
   \label{fig:pruning_comparison}
 \end{figure}
 
@@ -1067,7 +1067,7 @@ Anderson加速的创新之处在于充分利用前几次迭代积累的历史信
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{img/anderson_eskf_flowchart.png}
-  \bicaption{Anderson加速与ESKF框架融合流程\vspace{1ex}}{Anderson Acceleration and ESKF Framework Integration Flowchart}
+  \bicaption{Anderson加速与ESKF框架融合流程\vspace{1ex}}{Anderson acceleration and ESKF framework integration flowchart}
   \label{fig:anderson_eskf_flow}
 \end{figure}
 
@@ -1108,14 +1108,14 @@ Anderson加速模块是整个融合架构的核心，其内部通过五个关键
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/nclt_map.png}
-  \bicaption{NCLT-20130110点云地图\vspace{1ex}}{NCLT-20130110 Point Cloud Map}
+  \bicaption{NCLT-20130110点云地图\vspace{1ex}}{NCLT-20130110 point cloud map}
   \label{fig:nclt_map}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/nclt_trajectory.png}
-  \bicaption{NCLT-20130110运行轨迹\vspace{1ex}}{NCLT-20130110 Trajectory}
+  \bicaption{NCLT-20130110运行轨迹\vspace{1ex}}{NCLT-20130110 trajectory}
   \label{fig:nclt_trajectory}
 \end{figure}
 
@@ -1125,7 +1125,7 @@ Anderson加速模块是整个融合架构的核心，其内部通过五个关键
 
 \begin{table}[H]
 \centering
-\bicaption{三种方法的最近邻搜索性能对比\vspace{1ex}}{Nearest Neighbor Search Performance Comparison}
+\bicaption{三种方法的最近邻搜索性能对比\vspace{1ex}}{Nearest neighbor search performance comparison}
 \label{tab:search_performance}
 \begin{tabular}{lcccccc}
 \toprule
@@ -1144,7 +1144,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/search_time_comparison.png}
-  \bicaption{三种方法的平均搜索时间对比\vspace{1ex}}{Average Search Time Comparison of Three Methods}
+  \bicaption{三种方法的平均搜索时间对比\vspace{1ex}}{Average search time comparison of three methods}
   \label{fig:search_time_comparison}
 \end{figure}
 
@@ -1164,7 +1164,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{img/anderson_iterations_distribution.png}
-  \bicaption{迭代次数分布对比\vspace{1ex}}{Iteration Count Distribution Comparison}
+  \bicaption{迭代次数分布对比\vspace{1ex}}{Iteration count distribution comparison}
   \label{fig:anderson_iterations_dist}
 \end{figure}
 
@@ -1172,7 +1172,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 
 \begin{table}[H]
 \centering
-\bicaption{Anderson加速对迭代次数的影响}{Impact of Anderson Acceleration on Iteration Count}
+\bicaption{Anderson加速对迭代次数的影响\vspace{1ex}}{Impact of anderson acceleration on iteration count}
 \label{tab:anderson_iterations}
 \begin{tabular}{lccccc}
 \toprule
@@ -1189,7 +1189,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{img/anderson_time_comparison.png}
-  \bicaption{配准时间对比\vspace{1ex}}{Registration Time Comparison}
+  \bicaption{配准时间对比\vspace{1ex}}{Registration time comparison}
   \label{fig:anderson_time_comparison}
 \end{figure}
 
@@ -1197,7 +1197,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 
 \begin{table}[H]
 \centering
-\bicaption{Anderson加速对配准时间的影响}{Impact of Anderson Acceleration on Registration Time}
+\bicaption{Anderson加速对配准时间的影响\vspace{1ex}}{Impact of anderson acceleration on registration time}
 \label{tab:anderson_timing}
 \begin{tabular}{lccccc}
 \toprule
@@ -1227,7 +1227,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 %   \label{fig:anderson_summary}
 % \end{figure}
 
-从实验结果来看，Anderson加速方法通过利用前几次迭代的信息构造更优的搜索方向，有效加快了后端更新过程中的迭代收敛速度。在本实验的数据集上，配准时间减少了22.7\%。
+从实验结果来看，融合Anderson加速方法有效加快了后端更新过程中的迭代收敛速度，在本实验的数据集上，配准时间减少了22.7\%。
 
 \subsubsection{综合性能与定位精度评估}
 
@@ -1237,7 +1237,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 算法在ubuntu22.04系统上以离线方式运行，实验选取的五条测试轨迹覆盖了多种环境类型和运动特征，详细信息列于表\ref{tab:nclt_sequences}。
 \begin{table}[H]
 \centering
-\bicaption{NCLT数据集测试轨迹基本信息\vspace{1ex}}{Basic Information of NCLT Test Trajectories}
+\bicaption{NCLT数据集测试轨迹基本信息\vspace{1ex}}{Basic information of NCLT test trajectories}
 \label{tab:nclt_sequences}
 \label{tab:nclt_sequences}
 \begin{tabular}{lccc}
@@ -1277,7 +1277,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
         \includegraphics[width=0.33\textwidth]{img/20120115_LIGHT_RPE.png}
         \label{fig:20120115_proposed_rpe}
     }
-    \bicaption{NCLT-20120115轨迹误差对比\vspace{1ex}}{NCLT-20120115 Trajectory Error Comparison}
+    \bicaption{NCLT-20120115轨迹误差对比\vspace{1ex}}{NCLT-20120115 trajectory error comparison}
     \label{fig:20120115_error}
 \end{figure}
 
@@ -1304,7 +1304,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
         \includegraphics[width=0.33\textwidth]{img/20120429_LIGHT_RPE.png}
         \label{fig:20120429_proposed_rpe}
     }
-    \bicaption{NCLT-20120429轨迹误差对比\vspace{1ex}}{NCLT-20120429 Trajectory Error Comparison}
+    \bicaption{NCLT-20120429轨迹误差对比\vspace{1ex}}{NCLT-20120429 trajectory error comparison}
     \label{fig:20120429_error}
 \end{figure}
 
@@ -1331,7 +1331,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
         \includegraphics[width=0.33\textwidth]{img/20120511_LIGHT_RPE.png}
         \label{fig:20120511_proposed_rpe}
     }
-    \bicaption{NCLT-20120511轨迹误差对比\vspace{1ex}}{NCLT-20120511 Trajectory Error Comparison}
+    \bicaption{NCLT-20120511轨迹误差对比\vspace{1ex}}{NCLT-20120511 trajectory error comparison}
     \label{fig:20120511_error}
 \end{figure}
 
@@ -1358,7 +1358,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
         \includegraphics[width=0.33\textwidth]{img/20120615_LIGHT_RPE.png}
         \label{fig:20120615_proposed_rpe}
     }
-    \bicaption{NCLT-20120615轨迹误差对比\vspace{1ex}}{NCLT-20120615 Trajectory Error Comparison}
+    \bicaption{NCLT-20120615轨迹误差对比\vspace{1ex}}{NCLT-20120615 trajectory error comparison}
     \label{fig:20120615_error}
 \end{figure}
 
@@ -1385,13 +1385,13 @@ KD树 & 14577.5 & / & / & / & / & - \\
         \includegraphics[width=0.33\textwidth]{img/20130110_LIGHT_RPE.png}
         \label{fig:20130110_proposed_rpe}
     }
-    \bicaption{NCLT-20130110轨迹误差对比\vspace{1ex}}{NCLT-20130110 Trajectory Error Comparison}
+    \bicaption{NCLT-20130110轨迹误差对比\vspace{1ex}}{NCLT-20130110 trajectory error comparison}
     \label{fig:20130110_error}
 \end{figure}
 
 \begin{table}[H]
 \centering
-\bicaption{综合性能对比\vspace{1ex}}{Comprehensive Performance Comparison}
+\bicaption{综合性能对比\vspace{1ex}}{Comprehensive performance comparison}
 \label{tab:performance_comparison}
 \begin{tabular}{lcccccc}
 \toprule
@@ -1432,7 +1432,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.70\textwidth]{img/ghost_trajectory.png}
-  \bicaption{动态环境下点云地图中的"幽灵轨迹"示意图\vspace{1ex}}{Schematic of Ghost Trails in Dynamic Point Cloud Maps}
+  \bicaption{动态环境下点云地图中的"幽灵轨迹"示意图\vspace{1ex}}{Schematic of ghost trails in dynamic point cloud maps}
   \label{fig:ghost_trajectory}
 \end{figure}
 
@@ -1454,7 +1454,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/Schematic_of_Voxel_Grid_Downsampling.png}
-  \bicaption{点云降采样示意图\vspace{1ex}}{Schematic of Voxel Grid Downsampling}
+  \bicaption{点云降采样示意图\vspace{1ex}}{Schematic of voxel grid downsampling}
   \label{fig:point_downsample}
 \end{figure}
 
@@ -1482,7 +1482,7 @@ p_{\text{center}} = \frac{1}{n}\sum_{i=1}^{n}p_i\text{.}
         \includegraphics[width=0.45\textwidth]{img/pcd_downsize.png}
         \label{fig:pcd_downsize}
     }
-    \bicaption{点云降采样前后对比\vspace{1ex}}{Comparison Before and After Point Cloud Downsampling}
+    \bicaption{点云降采样前后对比\vspace{1ex}}{Comparison before and after point cloud downsampling}
     \label{fig:comparision_before_and_after_point_cloud}
 \end{figure}
 
@@ -1525,7 +1525,7 @@ p_{\text{center}} = \frac{1}{n}\sum_{i=1}^{n}p_i\text{.}
         \label{fig:after_outlier}
     }
     \bicaption{点云去除离群点前后对比\vspace{1ex}}
-    {Comparison of Point Cloud Before and After Outlier Removal}
+    {Comparison of point cloud before and after outlier removal}
     \label{fig:outlier_removal}
 \end{figure}
 
@@ -1563,7 +1563,7 @@ p_{\text{center}} = \frac{1}{n}\sum_{i=1}^{n}p_i\text{.}
   \centering
   \includegraphics[width=0.90\textwidth]{img/range_image_construction.png}
   \bicaption{点云球面投影与距离图构建示意图\vspace{1ex}}
-  {Schematic of Spherical Projection and Range Image Construction}
+  {Schematic of spherical projection and range image construction}
   \label{fig:range_image_construction}
 \end{figure}
 对于点云中的任意点$p_i = (x_i, y_i, z_i)$，
@@ -1605,7 +1605,7 @@ $[\phi_{\min}, \phi_{\max}]$和$[\theta_{\min}, \theta_{\max}]$
         \includegraphics[width=0.75\textwidth,height=2.0cm]{img/range_image_result.png}
         \label{fig:range_image_vis}
     }
-    \bicaption{点云与对应距离图\vspace{1ex}}{Point Cloud and Corresponding Range Image（part）}
+    \bicaption{点云与对应距离图\vspace{1ex}}{Point cloud and corresponding range image}
     \label{fig:range_image_result}
 \end{figure}
 
@@ -1642,7 +1642,7 @@ $[\phi_{\min}, \phi_{\max}]$和$[\theta_{\min}, \theta_{\max}]$
         \includegraphics[width=0.45\textwidth,height=4.0cm]{img/ground_label_result.png}
         \label{fig:ground_label_vis}
     }
-    \bicaption{距离图地面标签化结果\vspace{1ex}}{Ground Labeling Result on Range Image}
+    \bicaption{距离图地面标签化结果\vspace{1ex}}{Ground labeling result on range image}
     \label{fig:ground_label}
 \end{figure}
 
@@ -1672,7 +1672,7 @@ BFS扩展过程如图\ref{fig:bfs_process}所示。算法的伪代码如算法\r
   \centering
   \includegraphics[width=0.95\textwidth]{img/bfs_process.png}
   \bicaption{BFS连通域扩展过程示意图\vspace{1ex}}
-  {Illustration of BFS-Based Connected Component Expansion}
+  {Illustration of BFS-based connected component expansion}
   \label{fig:bfs_process}
 \end{figure}
 
@@ -1737,7 +1737,7 @@ BFS扩展过程如图\ref{fig:bfs_process}所示。算法的伪代码如算法\r
   \centering
   \includegraphics[width=0.95\textwidth]{img/density_cluster_concept.png}
   \bicaption{基于密度的聚类点类型示意图\vspace{1ex}}
-  {Illustration of Point Types in Density-Based Clustering}
+  {Illustration of point types in density-based clustering}
   \label{fig:density_cluster_concept}
 \end{figure}
 
@@ -1757,7 +1757,7 @@ BFS扩展过程如图\ref{fig:bfs_process}所示。算法的伪代码如算法\r
   \centering
   \includegraphics[width=0.95\textwidth]{img/two_stage_cluster.png}
   \bicaption{动态物体聚类流程示意图\vspace{1ex}}
-  {Schematic Diagram of Dynamic Object Clustering Process}
+  {Schematic diagram of dynamic object clustering process}
   \label{fig:two_stage_cluster}
 \end{figure}
 
@@ -1805,7 +1805,7 @@ x_{\min} = \min_{p \in \mathcal{P}_k} p_x, \quad x_{\max} = \max_{p \in \mathcal
         \label{fig:bbox_person}
     }
     \bicaption{包围盒拟合与物体类型判定示意图\vspace{1ex}}
-    {Illustration of 3D Bounding Box Fitting and Object Type Classification}
+    {Illustration of 3D bounding box fitting and object type classification}
     \label{fig:bbox_fitting_classification}
 \end{figure}
 
@@ -1845,7 +1845,7 @@ c_{jk} = w_1 \cdot d_{\text{pos}} + w_2 \cdot d_{\text{size}} + w_3 \cdot d_{\te
   \centering
   \includegraphics[width=0.85\textwidth]{img/frame_to_frame_association.png}
   \bicaption{帧间数据关联与动静态判定流程示意图\vspace{1ex}}
-  {Illustration of Frame-to-Frame Data Association and Dynamic/Static Classification}
+  {Illustration of frame-to-frame data association and dynamic/static classification}
   \label{fig:frame_to_frame_association}
 \end{figure}
 
@@ -1880,7 +1880,7 @@ c_{jk} = w_1 \cdot d_{\text{pos}} + w_2 \cdot d_{\text{size}} + w_3 \cdot d_{\te
         \includegraphics[width=0.45\textwidth]{img/gazebo_2.png}
         \label{fig:20120115_proposed_rpe}
     }
-    \bicaption{Gazebo 综合测试场景总览\vspace{1ex}}{Overview of the Comprehensive Test Scene in Gazebo}
+    \bicaption{Gazebo 综合测试场景总览\vspace{1ex}}{Overview of the comprehensive test scene in gazebo}
     \label{fig:gazebo_scene_overview}
 \end{figure}
 
@@ -1942,7 +1942,7 @@ RViz2除了能够将扫描到的雷达点云进行可视化展示，还能够将
         \label{fig:result_person}
     }
     \bicaption{NCLT数据集动态物体识别\vspace{1ex}}
-    {Examples of Dynamic Object Detection Results}
+    {Examples of dynamic object detection results}
     \label{fig:detection_result}
 \end{figure}
 
@@ -1965,7 +1965,7 @@ RViz2除了能够将扫描到的雷达点云进行可视化展示，还能够将
         \label{fig:map_after}
     }
     \bicaption{动态物体去除前后点云地图对比\vspace{1ex}}
-    {Comparison of Point Cloud Maps Before and After Dynamic Object Removal}
+    {Comparison of point cloud maps before and after dynamic object removal}
     \label{fig:map_comparison}
 \end{figure}
 
@@ -1983,7 +1983,7 @@ RViz2除了能够将扫描到的雷达点云进行可视化展示，还能够将
 \begin{table}[H]
 \centering
 \bicaption{NCLT 数据集五个序列上 LIO 轨迹误差对比\vspace{1ex}}
-{Quantitative Comparison of LIO Trajectory Errors on NCLT Sequences}
+{Quantitative comparison of LIO trajectory errors on NCLT sequences}
 \label{tab:trajectory_error}
 \begin{tabular}{lcccc}
 \toprule
@@ -2026,7 +2026,7 @@ NCLT-20130110 & 2.287  & 2.446           & 3.354 & \textbf{3.341} \\
         \includegraphics[width=0.33\textwidth]{img/20120115_dynamic_RPE.png}
         \label{fig:20120115_proposed_rpe}
     }
-    \bicaption{NCLT-20120115轨迹误差对比\vspace{1ex}}{NCLT-20120115 Trajectory Error Comparison}
+    \bicaption{NCLT-20120115轨迹误差对比\vspace{1ex}}{NCLT-20120115 trajectory error comparison}
     \label{fig:20120115_error}
 \end{figure}
 
@@ -2053,7 +2053,7 @@ NCLT-20130110 & 2.287  & 2.446           & 3.354 & \textbf{3.341} \\
         \includegraphics[width=0.33\textwidth]{img/20120429_dynamic_RPE.png}
         \label{fig:20120429_proposed_rpe}
     }
-    \bicaption{NCLT-20120429轨迹误差对比\vspace{1ex}}{NCLT-20120429 Trajectory Error Comparison}
+    \bicaption{NCLT-20120429轨迹误差对比\vspace{1ex}}{NCLT-20120429 trajectory error comparison}
     \label{fig:20120429_error}
 \end{figure}
 
@@ -2080,7 +2080,7 @@ NCLT-20130110 & 2.287  & 2.446           & 3.354 & \textbf{3.341} \\
         \includegraphics[width=0.33\textwidth]{img/20120511_dynamic_RPE.png}
         \label{fig:20120511_proposed_rpe}
     }
-    \bicaption{NCLT-20120511轨迹误差对比\vspace{1ex}}{NCLT-20120511 Trajectory Error Comparison}
+    \bicaption{NCLT-20120511轨迹误差对比\vspace{1ex}}{NCLT-20120511 trajectory error comparison}
     \label{fig:20120511_error}
 \end{figure}
 
@@ -2107,7 +2107,7 @@ NCLT-20130110 & 2.287  & 2.446           & 3.354 & \textbf{3.341} \\
         \includegraphics[width=0.33\textwidth]{img/20120615_dynamic_RPE.png}
         \label{fig:20120615_proposed_rpe}
     }
-    \bicaption{NCLT-20120615轨迹误差对比\vspace{1ex}}{NCLT-20120615 Trajectory Error Comparison}
+    \bicaption{NCLT-20120615轨迹误差对比\vspace{1ex}}{NCLT-20120615 trajectory error comparison}
     \label{fig:20120615_error}
 \end{figure}
 
@@ -2134,7 +2134,7 @@ NCLT-20130110 & 2.287  & 2.446           & 3.354 & \textbf{3.341} \\
         \includegraphics[width=0.33\textwidth]{img/20130110_dynamic_RPE.png}
         \label{fig:20130110_proposed_rpe}
     }
-    \bicaption{NCLT-20130110轨迹误差对比\vspace{1ex}}{NCLT-20130110 Trajectory Error Comparison}
+    \bicaption{NCLT-20130110轨迹误差对比\vspace{1ex}}{NCLT-20130110 trajectory error comparison}
     \label{fig:20130110_error}
 \end{figure}
 
@@ -2182,7 +2182,7 @@ NCLT-20130110 & 2.287  & 2.446           & 3.354 & \textbf{3.341} \\
         \includegraphics[width=0.36\textwidth]{img/all_car.png}
         \label{fig:assembly}
     }
-    \bicaption{硬件平台组成与实物图\vspace{1ex}}{Hardware Platform Composition and Physical Assembly}
+    \bicaption{硬件平台组成与实物图\vspace{1ex}}{Hardware platform composition and physical assembly}
     \label{fig:hardware_platform}
 \end{figure}
 为保证多传感器数据融合的准确性，实验前需要对激光雷达与IMU之间的外参进行标定。标定原理主要基于多传感器数据的几何约束与优化框架。本课题参考lidar\_IMU\_calib\cite{lv2020targetless}的原理，联合求解激光雷达与IMU之间的外参（旋转矩阵$\mathbf{R}_{L \to I}$和平移向量$\mathbf{t}_{L \to I}$），使两传感器在同一运动过程中的观测保持一致。
@@ -2216,7 +2216,7 @@ NCLT-20130110 & 2.287  & 2.446           & 3.354 & \textbf{3.341} \\
         \includegraphics[width=0.45\textwidth]{img/calib_d.png}
         \label{fig:calib_d}
     }
-    \bicaption{雷达IMU外参标定\vspace{1ex}}{LiDAR-IMU Extrinsic Calibration}
+    \bicaption{雷达IMU外参标定\vspace{1ex}}{LiDAR-IMU extrinsic calibration}
     \label{fig:li_calib}
 \end{figure}
 
@@ -2243,7 +2243,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \centering
     \includegraphics[width=0.95\textwidth]{img/lio_in_ROS2.png}
     \bicaption{ROS2框架下LIO系统数据流程\vspace{1ex}}
-    {Data Flow of LIO System under ROS2 Framework}
+    {Data flow of LIO system under ROS2 framework}
     \label{fig:ros2_lio_dataflow}
 \end{figure}
 
@@ -2256,7 +2256,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \centering
     \includegraphics[width=0.85\textwidth]{img/campus.png}
     \bicaption{实物实验轨迹展示图\vspace{1ex}}
-    {Physical Experiment Trajectory Visualization}
+    {Physical experiment trajectory visualization}
     \label{fig:campus}
 \end{figure}
 
@@ -2288,7 +2288,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
         \label{fig:traj1_pcd2}
     }
     \bicaption{轨迹1定位与建图结果\vspace{1ex}}
-    {Localization and Mapping Results of Trajectory 1}
+    {Localization and mapping results of trajectory 1}
     \label{fig:traj1_mapping}
 \end{figure}
 
@@ -2317,7 +2317,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
         \label{fig:traj2_pcd2}
     }
     \bicaption{轨迹2定位与建图结果\vspace{1ex}}
-    {Localization and Mapping Results of Trajectory 2}
+    {Localization and mapping results of trajectory 2}
     \label{fig:traj2_mapping}
 \end{figure}
 \vspace{3em}
@@ -2345,7 +2345,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
         \label{fig:traj3_pcd2}
     }
     \bicaption{轨迹3定位与建图结果\vspace{1ex}}
-    {Localization and Mapping Results of Trajectory 3}
+    {Localization and mapping results of trajectory 3}
     \label{fig:traj3_mapping}
 \end{figure}
 \vspace{2em}
@@ -2373,7 +2373,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
         \label{fig:traj4_pcd2}
     }
     \bicaption{轨迹4定位与建图结果\vspace{1ex}}
-    {Localization and Mapping Results of Trajectory 4}
+    {Localization and mapping results of trajectory 4}
     \label{fig:traj4_mapping}
 \end{figure}
 
@@ -2386,7 +2386,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \centering
     \includegraphics[width=0.95\textwidth]{img/识别结果3.png}
     \bicaption{运动电动车帧间跟踪结果\vspace{1ex}}
-    {Inter-frame Tracking Result of Moving Electric Vehicle}
+    {Inter-frame tracking result of moving electric vehicle}
     \label{fig:dynamic_result1}
 \end{figure}
 
@@ -2396,7 +2396,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \centering
     \includegraphics[width=0.95\textwidth]{img/识别结果2.png}
     \bicaption{骑行电动车及聚集行人的误识别结果\vspace{1ex}}
-    {Misdetection Results of Riding Electric Vehicle and Clustered Pedestrians}
+    {Misdetection results of riding electric vehicle and clustered pedestrians}
     \label{fig:dynamic_result2}
 \end{figure}
 
@@ -2406,7 +2406,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \centering
     \includegraphics[width=0.95\textwidth]{img/识别结果1.png}
     \bicaption{正确识别结果与环境噪声误识别对比\vspace{1ex}}
-    {Comparison of Correct Detection and Environmental Noise Misdetection}
+    {Comparison of correct detection and environmental moise misdetection}
     \label{fig:dynamic_result3}
 \end{figure}
 
@@ -2428,7 +2428,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
         \label{fig:traj1_after_combine}
     }
     \bicaption{轨迹一静态地图前后对比\vspace{1ex}}
-    {Static Map Comparison of Trajectory 1}
+    {Static map comparison of trajectory 1}
     \label{fig:traj1_map_compare}
 \end{figure}
 
@@ -2448,7 +2448,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
         \label{fig:traj4_after_combine}
     }
     \bicaption{轨迹四静态地图前后对比\vspace{1ex}}
-    {Static Map Comparison of Trajectory 4}
+    {Static map comparison of trajectory 4}
     \label{fig:traj4_map_compare}
 \end{figure}
 
