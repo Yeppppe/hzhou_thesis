@@ -114,7 +114,7 @@
 
 \newcommand{\topline}{\toprule[1.5pt]}	%三线表顶部线宽
 \newcommand{\bottomline}{\bottomrule[1.5pt]}	%三线表底部线宽
-\renewcommand{\contentsname}{\zihao{4}\bfseries{目录}}    %修改目录标题的样式，字体为四号，设置字体加粗
+\renewcommand{\contentsname}{\rule{0pt}{1.05cm}\zihao{4}\bfseries{目录}}    %修改目录标题的样式，字体为四号，设置字体加粗
 \setlength{\cftsecindent}{0em}  %设置目录一级标题的缩进为0
 \setlength{\cftsubsecindent}{0em}   %设置目录二级标题的缩进为0
 \setlength{\cftsubsubsecindent}{0em}   % 设置目录三级标题的缩进为0
@@ -156,7 +156,7 @@
 
 
 % 页边距
-\geometry{left=2.5cm,right=2.5cm,top=2.8cm,bottom=2.0cm,headheight=2.0cm,footskip=1.2cm} % 左边距2.5cm，右边距2.5cm，上边距2.8cm，下边距2.0cm，页眉高度2.0cm，页脚与正文的高度1.2cm
+\geometry{left=2.5cm,right=2.5cm,top=2.8cm,bottom=2.0cm,headheight=2.0cm,headsep=0.3cm,footskip=1.2cm} % 左边距2.5cm，右边距2.5cm，上边距2.8cm，下边距2.0cm，页眉高度2.0cm，页脚与正文的高度1.2cm
 % \setCJKfamilyfont{times}{Times New Roman} % 设置英文字体
 \setCJKmainfont{SimSun.ttc}[AutoFakeBold=true, Path=./SimSun/, Extension = .ttc] % 设置宋体伪粗体
 \let\kaishu\relax  % 清楚之前对\kaishu的定义
@@ -166,9 +166,9 @@
 \ctexset{
 	section={
 	name={第,章},
-	format=\heiti\zihao{4}\centering,      % 黑体，四号，居中
-	beforeskip=3ex,       % 章节标题前的垂直间距
-	afterskip=3ex		  % 章节标题后的垂直间距
+	format=\rule{0pt}{0.75cm}\heiti\zihao{4}\centering,      % 黑体，四号，居中
+    beforeskip=0pt,
+	afterskip=2ex		  % 章节标题后的垂直间距
 	},
 	subsection={        % 设置子标题样式
 	format=\bfseries\zihao{-4},   % 小四号加粗
@@ -181,6 +181,8 @@
 	afterskip=0ex       % 子子标题后的垂直间距
 	}
 }
+
+% 章节标题前强制空一行（\vspace* 在页首不会被吞掉，配合 beforeskip=0pt 避免叠加）
 
 % 设置段落间距
 \usepackage{parskip}
@@ -207,7 +209,7 @@
 \pagestyle{pre}
 \thispagestyle{pre}
 \begin{center}
-	\heiti\zihao{4}动态环境下的高效激光SLAM技术研究
+	\rule{0pt}{0.6cm}\heiti\zihao{4}动态环境下的高效激光SLAM技术研究
 \end{center}
 \vspace{\baselineskip}    % 插入一个行间距的垂直空间
 \begin{center}
@@ -242,7 +244,7 @@
 
 \newpage   
 \begin{center}
-	\zihao{4}\bfseries Efficient Laser SLAM in Dynamic Environments
+	\rule{0pt}{0.75cm}\zihao{4}\bfseries Efficient Laser SLAM in Dynamic Environments
 \end{center}
 \vspace{\baselineskip}
 
@@ -395,9 +397,8 @@ SLAM 通过同步构建环境地图并在其中持续估计机器人自身位姿
 
 综合以上分析，通过开展面向动态场景的高效激光惯性SLAM算法研究，不仅在理论层面有助于突破高维状态估计的计算瓶颈与非静态环境假设的底层约束，更在工程层面具有重要且深远的实际意义。首先，提升算法的运行效率能够大幅降低SLAM系统对车载计算单元的算力依赖，为资源受限的嵌入式平台规模化部署提供了可能；其次，有效识别并剔除动态物体不仅能根除定位漂移与地图“鬼影”现象，更为机器人后续的全局路径规划与局部避障提供了干净、可靠的静态环境先验，从而全面提升系统在复杂人机混行场景下的作业安全性与自主导航的鲁棒性。
 \subsection{国内外研究现状}
-\subsubsection{基于单激光雷达的SLAM算法}
-
-单激光雷达 SLAM 旨在仅依赖单一激光传感器获取的三维空间几何信息，实现移动机器人在未知环境中的位姿估计与地图构建。作为激光 SLAM 研究中的重要方向，其早期研究主要关注于提升点云配准的精度与实时性能 \cite{segal2009generalized,hess2016real,koide2019portable}。
+\subsubsection{基于单激光雷达的SLAM算法研究现状}
+基于激光雷达 SLAM 旨在仅依赖单一激光传感器获取的三维空间几何信息，实现移动机器人在未知环境中的位姿估计与地图构建。作为激光 SLAM 研究中的重要方向，其早期研究主要关注于提升点云配准的精度与实时性能 \cite{segal2009generalized,hess2016real,koide2019portable}。
 
 2014 年，Zhang 等人提出了具有里程碑意义的激光 SLAM 框架 LOAM \cite{zhang2014loam}。该方法通过提取点云中的几何特征，将空间点划分为边缘点与平面点，并基于这些特征完成点云配准以估计机器人位姿，同时利用估计结果逐步构建全局地图。为了进一步提升系统的整体性能，Zhang 等人随后对算法结构进行了改进，将激光里程计与地图优化模块进行解耦，从而在提升计算效率的同时有效降低里程计漂移 \cite{zhang2017low}。LOAM 及其改进方法为后续大量激光 SLAM 研究奠定了基础，研究者围绕计算效率和环境适应能力对 LOAM 框架进行了多方面改进。Shan 等人提出 LeGO-LOAM \cite{shan2018lego}，通过将点云投影为距离图并进行地面与非地面分割，分别利用不同类型的点云特征估计六自由度位姿，从而提升了系统在复杂地形环境中的鲁棒性。随后，Wang 等人提出 F-LOAM \cite{wang2021f}，采用非迭代的两阶段畸变补偿方法替代传统的迭代式点云配准，在保持较好定位性能的同时显著提升了计算效率，其平均处理频率超过 10 Hz，更适用于计算资源受限的嵌入式平台。随后，Pan等人提出 MULLS \cite{pan2021mulls}，利用多度量线性最小二乘实现高效的特征配准系统。
 除了对特征提取和配准策略进行改进外，从配准模型角度出发，Chen 等人提出 NDT-LOAM \cite{chen2021ndt}，在传统正态分布变换（Normal Distributions Transform，NDT）配准框架中引入加权策略，根据点云距离及表面几何特征动态调整配准权重，从而在提高计算效率的同时保持良好的定位精度。针对复杂不平坦地形中地面点误匹配的问题，Seo 等人提出 PaGO-LOAM \cite{seo2022pago}，通过引入 Patchwork \cite{9466396} 地面分割算法实现更加稳定的地面与非地面点分离，从而进一步提高特征提取质量与配准精度。此外，Vizzo等人提出 KISS-ICP \cite{vizzo2023kiss}，证明了简单点对面配准的鲁棒性，而 Dellenbach等人则提出 CT-ICP \cite{dellenbach2022ct}，实现了连续时间的高效里程计。
@@ -405,11 +406,7 @@ SLAM 通过同步构建环境地图并在其中持续估计机器人自身位姿
 上述方法均基于人工设计的几何特征与配准规则，在特征提取的泛化能力与对复杂场景的适应性方面存在一定局限。随着深度学习技术的发展，一些研究开始探索将数据驱动的学习方法引入激光里程计，以期通过网络自动学习点云特征表达，弥补手工特征的不足。在全局特征学习方向，Wang 等人提出 EfficientLO-Net \cite{wang2022efficient}，构建了一种端到端的三维激光里程计网络，通过逐层优化掩模自适应地筛选有效点云区域，使特征提取过程更为稳健，进而实现基于点云密度的鲁棒位姿估计。然而，端到端的方法在几何特征稀疏或传感器配置多样的场景下仍面临泛化挑战。为此，Guo 等人提出 E-LOAM \cite{guo2022loam}，在保留局部几何结构约束的基础上，针对特征稀疏场景额外引入点云反射强度信息作为补充描述子，通过融合强度梯度特征与几何特征共同驱动配准，有效缓解了单一几何信息不足时的定位退化问题。总体来看，基于深度学习的激光里程计在特征表达丰富性上具有一定优势，但推理开销相对较高，且对训练数据的依赖也限制了其在嵌入式平台上的轻量化部署，这在一定程度上制约了该类方法在实际工程中的应用推广。
 
 总体而言，单激光雷达 SLAM 在算法架构和配准策略方面已取得显著进展，但受制于激光雷达自身的物理特性，其定位精度与实时性提升仍存在固有瓶颈：10\,Hz 左右的低扫描频率在高速运动场景下易引入较大初值误差，而几何特征稀疏的环境中有效约束不足则会加剧累积漂移。IMU 的高频采样特性可在激光帧间持续提供运动先验，有效压缩初值误差并为退化场景补充运动学约束，与激光雷达形成天然互补。正是基于这一互补特性，激光-惯性多传感器融合逐渐成为里程计研究的主流方向；在此基础上，部分研究进一步将相机纳入融合框架，通过视觉纹理信息与激光点云的几何精度相互补充，以期在更复杂的场景下获得更全面的环境感知能力。
-
-
-
-\subsubsection{融合多传感器的激光SLAM算法}
-
+\subsubsection{基于多传感器融合的激光SLAM算法研究现状}
 单激光雷达 SLAM 受限于物理扫描频率，在快速运动场景下易因帧间位移过大导致迭代初值偏离真值，进而引发优化收敛缓慢或定位失效。相比之下，惯性传感器具备高频感知特性，能通过运动递推提供精准的先验位姿，有效补偿激光扫描的运动畸变，并为后端匹配提供可靠的初值约束，显著提升了系统在动态环境下的定位鲁棒性与实时性\cite{ye2019tightly,liu2024fast}。
 
 
@@ -431,17 +428,14 @@ Bai等提出Faster-LIO\cite{bai2022faster}，以增量式体素地图替代KD树
 在框架构建层面，Zhang等\cite{zhang2015visual,zhang2018laser}较早提出了一种顺序融合IMU、相机与激光雷达的方法，初步验证了三传感器联合状态估计的可行性；在此基础上，Zuo等提出LIC-Fusion\cite{zuo2019lic}，将三类传感器纳入统一紧耦合框架，并采用多状态约束卡尔曼滤波器进行位姿更新，提升了融合的紧密程度与状态一致性。然而，紧耦合框架仍面临全局漂移累积的问题，Shan等提出LVI-SAM\cite{shan2021lvi}，通过将紧耦合里程计与因子图相结合，对全局轨迹进行联合优化，有效降低了长距离运行下的累积误差。
 在视觉信息利用层面，上述方法对相机数据的使用仍以几何约束为主，对纹理与色彩信息的挖掘较为有限。Lin等提出R3LIVE\cite{lin2022r}，将相机采集的颜色信息直接引入状态估计与地图构建过程，通过最小化光度误差驱动位姿对齐，实现了实时稠密彩色地图的构建。为进一步提升计算效率，Zheng等提出FAST-LIVO\cite{zheng2022fast}，构建LIO与VIO联合子系统，将激光点云地图直接复用于视觉子系统以减少冗余计算；针对早期版本中深度假设粗糙导致的配准偏差问题，同一团队进一步提出FAST-LIVO2\cite{zheng2024fast}，引入顺序更新ESIKF与平面几何先验加以修正，在精度与效率上均取得了明显改善。
 
-\subsubsection{动态环境下的激光SLAM与环境感知算法}
+\subsubsection{动态环境下的激光SLAM与环境感知算法研究现状}
 传统的激光 SLAM 算法多基于“静态世界假设”，然而，在城市道路、室内商场等实际应用场景中，行人、车辆等运动目标的介入打破了这一先验约束，导致点云配准过程中出现大量误匹配残差，进而引发位姿漂移\cite{peng2024review,liu2021rdmo}，地图“鬼影”等现象。
 现阶段大多数动态场景下对动态物体的识别可分为两大方面，基于深度学习的方法（如PointPillars \cite{lang2019pointpillars}等）学习动态点云特征，或基于几何约束下的地图可见性一致性检测，通过时空信息的分析判断实现对动静态点云的区分\cite{henein2020dynamic}。
 
-\subsubsection{基于深度学习的动态点云处理方法}
-
-点云深度学习的研究以特征表达为起点逐步向动态场景感知延伸。Qi 等提出的 PointNet\cite{qi2017pointnet} 首次将深度网络直接作用于无序三维点集，通过共享 MLP 与最大池化构建具有置换不变性的点特征提取框架，为后续工作奠定了基础。然而 PointNet 缺乏对局部邻域结构的建模，该团队随即提出 PointNet++\cite{qi2017pointnet++}，通过多尺度分组与多分辨率特征聚合弥补了这一不足，显著提升了局部几何特征的表达能力。
+点云深度学习的研究以特征表达为起点逐步向动态场景感知延伸。Qi 等提出的 PointNet\cite{qi2017pointnet} 首次将深度网络直接作用于无序三维点集，通过共享 MLP 与最大池化构建具有置换不变性的点特征提取框架，为后续工作奠定了基础。然而 PointNet 缺乏对局部邻域结构的建模，该团队随即提出 PointNet++，通过多尺度分组与多分辨率特征聚合弥补了这一不足，显著提升了局部几何特征的表达能力。
 尽管上述方法在点云理解上取得了突破，但直接在三维点集上推理的计算开销仍难以满足实时语义分割的需求。为此，研究者从不同角度探索了高效分割方案：Milioto 等提出 RangeNet++\cite{milioto2019rangenet++}，将点云投影为球面距离图像后以二维卷积网络进行高效推理，再将标签回投至三维空间；Zhou 等提出 Cylinder3D\cite{zhou2020cylinder3d}，在柱坐标系下对点云进行体素化并以三维卷积直接建模空间几何，在保留三维信息的同时降低计算开销；Alonso 等提出 3D-MiniNet\cite{alonso20203d}，以可学习的投影模块替代固定投影，配合轻量二维网络实现了模型参数量与推理延迟的双重压缩。此外，RandLA-Net \cite{hu2020randla}、KPConv \cite{thomas2019kpconv}、MinkowskiNet \cite{choy20194d}与SPVNAS \cite{tang2020searching}分别从随机采样、柔性卷积、4D时空建模及稀疏体素架构等角度，进一步提升了点云语义分割的精度与计算效率；Wu等人提出的SqueezeSeg \cite{wu2017squeezeseg}同样通过球面投影与CRF实现了高效的实时路面目标分割。上述方法均以静态语义理解为目标，尚未考虑动态物体的时序特性。
 面向动态场景，研究重心逐渐从单帧分割转向时序建模。Pfreundschuh 等\cite{pfreundschuh2021dynamic} 利用占据栅格的帧间变化自动生成动态目标标注，并以此训练神经网络实现在线动态物体剔除，将学习方法与 SLAM 系统进行了初步结合。Chen 等\cite{chen2021moving} 则将连续激光扫描投影为距离图像序列，引入历史帧残差图作为时序特征，使网络能够感知帧间运动信息，实时性与分割精度均有提升；在此基础上，同团队在SuMa++ \cite{chen2019suma}中结合语义信息进一步提高了对动态物体的鲁棒性。进一步地，Mersch 等\cite{mersch2022receding} 引入稀疏四维卷积对多帧点云的时空特征进行联合建模，并结合递进时间窗口与贝叶斯滤波融合多次预测，显著提升了对缓慢移动物体的识别能力；针对单次检测结果不稳定的问题，同一团队进一步构建动态占据概率地图\cite{mersch2023building}，通过跨帧积累与概率修正实现对动态区域的持续建模，有效降低了误判率。
 
-\subsubsection{基于几何可见性一致性的动态点云处理方法}
 
 深度学习驱动的动态剔除策略性能高度依赖训练数据的完备性，且推理开销较大（如VoxelNet \cite{zhou2018voxelnet}或Point Transformer \cite{zhao2021point}等复杂模型的计算量随点云规模显著增加），难以满足 SLAM 系统对轻量化与低延时的要求\cite{rosinol2020kimera}。与此同时，在提升系统配准精度方面，研究者也提出了基于显式几何特征的高效方法，如IMLS-SLAM \cite{deschaud2018imls}。即便如此，在动态场景下，研究者逐渐转向基于几何可见性一致性的无训练方案，沿着检测精度、系统集成与计算效率三条主线持续演进。
 在检测精度层面，Kim 等提出 Removert\cite{kim2020remove}，以多分辨率距离图的可见性比较为核心，采用先保守移除、再逐步恢复的双阶段策略，在剔除动态点的同时有效降低静态点误删率，为后续工作建立了基准；Lim 等在此基础上提出 ERASOR2\cite{lim2023erasor2}，通过占据栅格提议与实例级判别机制进一步精细化动静态区域划分，在兼顾剔除效果的同时最大限度保留静态结构。该策略较 Removert 更适合在线场景，但仍属独立模块，与里程计系统尚未形成紧耦合。“先移除后恢复”的策略先保守剔除潜在动态点，再逐步恢复被误删的静态点，从而提高静态地图构建的可靠性。
@@ -2554,9 +2548,9 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
 \addcontentsline{toc}{section}{致谢}
 \vspace{3ex}
 \begin{center}
-	\zihao{4}\bfseries{致谢}
+	\rule{0pt}{0.75cm}\zihao{4}\bfseries{致谢}
 \end{center}
-\vspace{3ex}
+\vspace{1ex}
 \zihao{-4}{
 
 在硕士研究生阶段即将结束之际，谨以此文向所有关心、帮助和支持我的人表达最诚挚的感谢。
@@ -2575,9 +2569,9 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
 \addcontentsline{toc}{section}{攻读研究生期间主要研究成果}
 \vspace{3ex}
 \begin{center}
-    \zihao{4}\bfseries{攻读研究生期间主要研究成果}
+    \rule{0pt}{0.75cm}\zihao{4}\bfseries{攻读研究生期间主要研究成果}
 \end{center}
-\vspace{3ex}
+\vspace{1ex}
 \noindent \textbf{攻读硕士期间参与的横向课题}：
 
 [1] 航天智造(上海)科技有限责任公司：大场景定位系统，2023.06-2024.12
@@ -2589,5 +2583,5 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
 
 \noindent \textbf{其他成果：}
 
-[1] 2024中国机器人大赛暨Robocup机器人世界杯中国赛一等奖，排名第三。
+[1] 2024中国机器人大赛暨Robocup机器人世界杯中国赛一等奖，排名第三
 \end{document}
