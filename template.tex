@@ -879,7 +879,7 @@ h(\mathbf{i}) = (i_x \cdot p_1 \oplus i_y \cdot p_2 \oplus i_z \cdot p_3) \bmod 
 体素地图的增量更新流程如图\ref{fig:voxel_map_update}所示。当新的点云帧到达时，系统首先根据当前位姿估计将点云变换到全局坐标系。对于每个点，利用式(\ref{eq:voxel_index})计算其体素索引，然后通过哈希查找定位到对应的体素单元。若该体素已存在，则将点添加至体素的点集；若体素不存在，则创建新体素并插入哈希表。
 \begin{figure}[H]
   \centering
-  \includegraphics[width=1.0\textwidth]{img/voxel_map_incremental_update.png}
+  \includegraphics[width=1.0\textwidth]{img/voxel_map_incremental_update1.png}
   \bicaption{体素地图增量更新流程\vspace{1ex}}{Incremental update process of voxel map}
   \label{fig:voxel_map_update}
 \end{figure}
@@ -1080,14 +1080,14 @@ Anderson加速模块是整个融合架构的核心，其内部通过五个关键
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{img/nclt_map.png}
+  \includegraphics[width=0.95\textwidth]{img/nclt_map.png}
   \bicaption{NCLT-20130110点云地图\vspace{1ex}}{NCLT-20130110 point cloud map}
   \label{fig:nclt_map}
 \end{figure}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.85\textwidth]{img/nclt_trajectory.png}
+  \includegraphics[width=0.95\textwidth]{img/nclt_trajectory.png}
   \bicaption{NCLT-20130110运行轨迹\vspace{1ex}}{NCLT-20130110 trajectory}
   \label{fig:nclt_trajectory}
 \end{figure}
@@ -1115,7 +1115,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{img/search_time_comparison.png}
+  \includegraphics[width=1.0\textwidth]{img/search_time_comparison.png}
   \bicaption{三种方法的平均搜索时间对比\vspace{1ex}}{Average search time comparison of three methods}
   \label{fig:search_time_comparison}
 \end{figure}
@@ -1135,7 +1135,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\textwidth]{img/anderson_iterations_distribution.png}
+  \includegraphics[width=1.05\textwidth]{img/anderson_iterations_distribution.png}
   \bicaption{迭代次数分布对比\vspace{1ex}}{Iteration count distribution comparison}
   \label{fig:anderson_iterations_dist}
 \end{figure}
