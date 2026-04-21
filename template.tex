@@ -217,28 +217,38 @@
 \end{center}
 
 \zihao{-4}
-% 随着无人物流配送、室内扫地机器人清扫以及高阶辅助驾驶等应用场景的不断落地，无人系统与自主导航作为其中的核心技术，也成为近年来的研究热点。然而，通用高阶辅助驾驶与特定场景下的无人配送在技术路线上存在本质区别：前者需具备跨场景泛化能力，通常依赖深度学习、强化学习等数据驱动方法；而无人配送、室内扫地机器人等应用则更注重部署效率与落地成本，因此注重轻量化部署的实时定位与地图构建（Simultaneous Localization and Mapping，SLAM）技术仍是保障机器人稳定导航的关键。
-% 在 SLAM 的众多技术路线中，激光雷达惯性里程计（LiDAR–Inertial Odometry，LIO）凭借其高精度、高频率的定位特性，在无人系统产品中得到了广泛应用。但在实际应用中，LIO 系统状态更新的迭代收敛速度偏慢，动态物体误构建的“鬼影”会影响静态地图的全局一致性进而影响定位效果。本课题围绕 LIO 系统的计算效率与动态环境适应能力展开研究，具体工作如下：
 
-随着无人物流配送、室内清扫机器人及高阶辅助驾驶等应用场景的持续落地，
+随着无人物流配送、室内清扫机器人及高阶辅助驾驶等应用的持续落地，
 实时定位与地图构建（Simultaneous Localization and Mapping，SLAM）技术
-作为无人系统稳定导航的核心支撑，受到广泛关注。在众多技术路线中，激光
-雷达惯性里程计（LiDAR-Inertial Odometry，LIO）凭借其高精度、高频率的
-定位特性得到广泛应用。但在实际应用中，LIO 系统状态更新的迭代收敛速度偏慢，动态物体误构建的“鬼影”会破坏静态地图的全局一致性进而影响定位效果。本课题围绕 LIO 系统的计算效率与动态环境适应能力展开研究，具体工作如下：
+在无人系统中的作用愈发突出。激光雷达惯性里程计（LiDAR-Inertial
+Odometry，LIO）因定位精度高、输出频率高，被广泛用于移动机器人导航。
+但在实际部署中，LIO 仍面临两类典型问题：一是状态更新阶段迭代开销较大，
+二是动态物体会在地图中引入“鬼影”，进而影响定位与建图质量。围绕上述问题，
+本文从计算效率和动态环境适应性两个方面开展研究，主要工作如下。
 
-（1）针对紧耦合激光惯性里程计在更新阶段迭代效率偏低的问题，本课题设计了一种支持快速剪枝的增量式体素地图结构，取代传统 K 维树（K-Dimensional Tree，KD 树）地图，从而加快点云近邻搜索速度，提升残差构建的整体效率。LIO  的更新过程本质上是一个基于残差观测方程的迭代优化，引入历史残差信息对迭代过程进行加速，在保持原有系统模型不变的情况下有效压缩了迭代次数。在 NCLT 数据集的多组实验中，与FAST-LIO2相比所提方法的离线计算吞吐率平均提升21.1\%。
+（1）针对紧耦合激光惯性里程计更新阶段计算开销较大的问题，设计了一种支持
+快速剪枝的增量式体素地图结构，用以替代传统 K 维树（K-Dimensional Tree，
+KD 树）地图，从而加快点云近邻搜索并提高残差构建效率。考虑到 LIO 更新过程
+本质上是基于残差观测方程的迭代优化，本文进一步引入历史残差信息对迭代过程
+进行加速，在不改变原系统模型的前提下减少迭代次数。基于 NCLT 数据集实验结果表明，
+与 FAST-LIO2 相比，所提方法的离线计算吞吐率平均提升 21.1\%。
 
-（2）针对动态环境下地图“鬼影”以及随之带来的定位漂移问题，本课题提出了一种结合几何标签一致性与先验约束的动态物体检测与剔除方法。针对动态物体通常在地面上运动这一先验条件，首先对点云进行二值化标签划分，基于标签边界完成连通域聚类，得到疑似动态点簇；进一步在三维空间中对这些点簇进行聚类与包围盒拟合，并结合相邻帧间的数据关联对动态物体进行二次确认，最终完成剔除。经仿真测试与真实数据集验证，该方法对行驶车辆和行人均有良好的识别效果，能够有效消除地图“鬼影”，并提升里程计的整体定位精度。
+（2）针对动态环境中地图“鬼影”及由此带来的定位漂移问题，提出了一种结合
+几何标签一致性与先验约束的动态物体检测与剔除方法。基于动态物体通常位于地面
+上的先验，先对点云进行二值标签划分，并沿标签边界完成连通域聚类，得到疑似
+动态点簇；随后在三维空间内对点簇进行聚类与包围盒拟合，并结合相邻帧之间的
+数据关联进行二次确认，最终完成动态点剔除。仿真与真实数据集实验表明，该方法
+对车辆和行人均具有较好的识别效果，能够减轻地图“鬼影”现象，并提升里程计的
+整体定位精度。
 
-（3）为验证所提算法的有效性，本课题完成了软硬件一体化测试平台的搭建工作。
-硬件方面，以Autolabor Pro移动机器人底盘为载体，搭载Velodyne VLP-16激光雷达
-与WHEELTEC-N100惯性测量单元（Inertial Measurement Unit，IMU），并完成了激光雷达与IMU之间的高精度外参
-标定。软件方面，基于Robot Operating System 2
-（ROS 2）框架对高效里程计模块与动态物体识别剔除模块进行了集成与部署。在校园
-高动态大范围结构化场景中开展实车实验验证，该场景兼具大量行人与车辆频繁穿行的
-高动态特性以及道路、建筑分布规整的结构化特征。实验结果表明，所提算法能够在上
-述复杂场景中稳定运行，有效识别并剔除动态行人与车辆点云，从而构
-建出更为干净、一致的静态环境地图。
+（3）为验证所提算法的工程可行性，搭建了软硬件一体化实验平台。硬件方面，
+以 Autolabor Pro 移动机器人底盘为载体，搭载 Velodyne VLP-16 激光雷达与
+WHEELTEC-N100 惯性测量单元（Inertial Measurement Unit，IMU），并实现了
+激光雷达与 IMU 之间的高精度外参标定。软件方面，基于 Robot Operating System 2
+（ROS 2）框架完成高效里程计模块与动态物体识别剔除模块的集成部署，并在校园
+高动态大范围结构化场景中开展实车实验。实验结果表明，所提算法能够在复杂场景
+中稳定运行，较好地识别并剔除动态行人与车辆点云，构建出更为干净一致的静态
+环境地图。
 
 \noindent\zihao{-4}{\bfseries 关键词：}实时定位与地图构建；临近点搜索优化；迭代加速；动态点检测
 
@@ -254,60 +264,13 @@
 
 
 \zihao{-4}
-With the growing deployment of unmanned logistics delivery, indoor cleaning 
-robots, and advanced driver assistance systems, Simultaneous Localization and 
-Mapping (SLAM) has emerged as a critical enabling technology for stable 
-autonomous navigation and attracted extensive research attention. Among the 
-various technical approaches, LiDAR-Inertial Odometry (LIO) has been widely 
-adopted in unmanned systems owing to its high-precision and high-frequency 
-localization capability. However, two key challenges remain in practical 
-deployment: the slow iterative convergence of state updates, and the 
-``ghost'' artifacts introduced by dynamic objects that compromise the global 
-consistency of static maps and degrade localization accuracy. This thesis 
-investigates the computational efficiency and dynamic environment adaptability 
-of LIO systems, with the following main contributions:
+With the continuous deployment of applications such as unmanned logistics delivery, indoor cleaning robots, and advanced driver assistance systems, Simultaneous Localization and Mapping (SLAM) has become increasingly important in unmanned systems. LiDAR-Inertial Odometry (LIO) has been widely applied in mobile robot navigation due to its high localization accuracy and high output frequency. However, practical deployment of LIO still faces two typical challenges: one is the high computational overhead in the state update stage, and the other is that dynamic objects may introduce “ghosting” artifacts into the map, thereby degrading localization and mapping performance. To address these issues, this thesis conducts research from two aspects, namely computational efficiency and adaptability in dynamic environments. The main contributions are as follows.
 
-(1) To address the low iterative efficiency during the update phase of 
-tightly-coupled LiDAR-inertial odometry, an incremental voxel map structure 
-with fast pruning support is designed to replace the conventional KD-tree 
-(K-Dimensional Tree) map, thereby accelerating point cloud nearest-neighbor 
-search and improving the overall efficiency of residual construction. 
-Furthermore, considering that the LIO update process is essentially an 
-iterative optimization over residual observation equations, historical residual 
-information is incorporated to accelerate the iteration, effectively reducing 
-the number of iterations without modifying the underlying system model. 
-Experiments on multiple sequences of the NCLT dataset demonstrate that the 
-proposed method achieves an average improvement of 21.1\% in offline 
-computational throughput compared to FAST-LIO2.
+(1) To address the high computational cost in the update stage of tightly coupled LiDAR-inertial odometry, an incremental voxel map structure with efficient pruning capability is designed to replace the conventional K-Dimensional Tree (KD-tree) map, thereby accelerating point cloud nearest-neighbor search and improving residual construction efficiency. Considering that the LIO update process is essentially an iterative optimization based on residual observation equations, historical residual information is further introduced to accelerate the iterative process, reducing the number of iterations without altering the original system model. Experimental results on the NCLT dataset show that, compared with FAST-LIO2, the proposed method improves the average offline computational throughput by 21.1%.
 
-(2) To tackle the ``ghost'' artifact problem in dynamic environments and the 
-associated localization drift, a dynamic object detection and removal method 
-is proposed, combining geometric label consistency with prior constraints. 
-Leveraging the prior that dynamic objects typically move on the ground, the 
-point cloud is first divided into binary ground and non-ground labels, 
-followed by connected-component clustering along label boundaries to obtain 
-candidate dynamic point clusters. These clusters are further processed through 
-3D spatial clustering and bounding box fitting, with inter-frame data 
-association employed for secondary confirmation before final removal. 
-Validation on both simulation environments and real-world datasets demonstrates 
-that the proposed method achieves reliable detection of moving vehicles and 
-pedestrians, effectively eliminates map ``ghost'' artifacts, and improves the 
-overall localization accuracy of the odometry system.
+(2) To address map ghosting and the resulting localization drift in dynamic environments, a dynamic object detection and removal method combining geometric label consistency and prior constraints is proposed. Based on the prior that dynamic objects are typically located on the ground, the point cloud is first divided through binary label assignment, and connected-component clustering is performed along label boundaries to obtain suspected dynamic point clusters. Subsequently, point cluster clustering and bounding box fitting are conducted in 3D space, followed by secondary verification through data association between adjacent frames, ultimately achieving dynamic point removal. Experiments on both simulation and real-world datasets demonstrate that the proposed method achieves effective detection of vehicles and pedestrians, mitigates map ghosting artifacts, and improves the overall localization accuracy of the odometry system.
 
-(3) To validate the effectiveness of the proposed algorithms, a fully 
-integrated hardware-software platform is constructed. On the hardware side, an 
-Autolabor Pro mobile robot chassis serves as the carrier, equipped with a 
-Velodyne VLP-16 LiDAR and a WHEELTEC-N100 Inertial Measurement Unit (IMU), 
-with high-precision extrinsic calibration performed between the LiDAR and the 
-IMU. On the software side, the proposed odometry module and dynamic object 
-removal module are integrated and deployed under the Robot Operating System 2 
-(ROS 2) framework. Real-vehicle experiments are conducted in a large-scale, 
-highly dynamic, and structured campus environment, which is characterized by 
-dense pedestrian and vehicle traffic as well as well-organized road and 
-building layouts. Experimental results demonstrate that the proposed system 
-operates stably in such complex scenarios, achieves accurate localization, 
-effectively identifies and removes dynamic point clouds, and produces cleaner 
-and more consistent static environment maps.
+(3) To verify the engineering feasibility of the proposed algorithms, an integrated hardware-software experimental platform is established. On the hardware side, an Autolabor Pro mobile robot platform is equipped with a Velodyne VLP-16 LiDAR and a WHEELTEC-N100 Inertial Measurement Unit (IMU), and extrinsic calibration between the LiDAR and IMU is completed. On the software side, the efficient odometry module and the dynamic object detection and removal module are integrated and deployed within the Robot Operating System 2 (ROS 2) framework. Real-vehicle experiments are conducted in large-scale, highly dynamic, structured campus environments. Experimental results demonstrate that the proposed algorithm can operate stably in complex scenarios, effectively identify and remove point clouds corresponding to dynamic pedestrians and vehicles, and construct a cleaner and more consistent static environment map.
 
 \noindent\zihao{-4}{\bfseries Keywords:} Simultaneous Localization and Mapping; Nearest neighbor search optimization; Iterative acceleration; Dynamic point detection
 % \end{abstract}
@@ -338,45 +301,51 @@ and more consistent static environment maps.
 最后给出本课题的主要研究内容与章节安排。
 \subsection{课题背景与研究意义}
 \zihao{-4}
-在全球智能化转型的背景下，无人系统正以前所未有的速度渗透至社会生产的各个角落。国家层面对此也高度重视，先后出台《“十四五”机器人产业发展规划》\cite{ZDBN202203009}与《关于深入实施“人工智能+”行动的意见》\cite{JQRY202601018}，为技术研发与产业化落地提供了坚实的政策支撑。观察当下，无论是穿梭于城市街道的自动驾驶车辆，还是工厂车间的智能物流设备，亦或是进入千家万户的扫地机器人，均标志着无人技术的成熟。在这些纷繁复杂的应用背后，自主定位与导航能力始终是核心技术要点。只有建立在精准位姿估计基础上的机器人，才能在动态环境中维持稳定运行，进而完成各类复杂的作业目标\cite{gao2017slam}。
+在智能制造、无人配送和服务机器人等应用持续发展的背景下，无人系统对自主定位与导航能力提出了更高要求。国家层面陆续出台《“十四五”机器人产业发展规划》\cite{ZDBN202203009}与《关于深入实施“人工智能+”行动的意见》\cite{JQRY202601018}，为相关技术研发和落地应用提供了政策支持。无论是自动驾驶车辆、物流机器人还是扫地机器人，其稳定运行都离不开可靠的环境感知、位姿估计与路径规划能力\cite{gao2017slam}。
 
-上述各类移动机器人应用均以 SLAM 技术作为自主导航的核心支撑\cite{lee2024LiDAR}。
-SLAM 通过同步构建环境地图并在其中持续估计机器人自身位姿，使机器人无需依赖外部定位基础设施即可完成路径规划、
-目标跟踪与障碍规避等任务。其核心优势在于：以机载传感器为唯一信息来源，在未知或动态变化的环境中实现自主感知与定位，
-既能适配室内仓储等 GPS 信号受限的封闭场景，也能胜任园区巡检等大范围半结构化户外环境。
-然而，真实部署场景中行人穿行、车辆行驶等动态干扰广泛存在，动态物体产生的非稳定观测会破坏系统对静态环境的建模假设，
-导致位姿估计漂移与地图污染。如何在动态环境中实现持续、可靠且高效的定位，仍是当前 SLAM 研究面临的核心挑战。
+% 上述各类移动机器人应用均以 SLAM 技术作为自主导航的核心支撑\cite{lee2024LiDAR}。
+% SLAM 通过同步构建环境地图并在其中持续估计机器人自身位姿，使机器人无需依赖外部定位基础设施即可完成路径规划、
+% 目标跟踪与障碍规避等任务。其核心优势在于：以机载传感器为唯一信息来源，在未知或动态变化的环境中实现自主感知与定位，
+% 既能适配室内仓储等 GPS 信号受限的封闭场景，也能胜任园区巡检等大范围半结构化户外环境。
+% 然而，真实部署场景中行人穿行、车辆行驶等动态干扰广泛存在，动态物体产生的非稳定观测会破坏系统对静态环境的建模假设，
+% 导致位姿估计漂移与地图污染。如何在动态环境中实现持续、可靠且高效的定位，仍是当前 SLAM 研究面临的核心挑战。
 
-在移动机器人自主环境感知领域，SLAM技术根据其核心传感器种类，主要分为视觉SLAM与激光SLAM两大阵营\cite{durrant2006simultaneous}。发展初期，得益于相机硬件的低成本与易获取性，视觉方案率先被研究学者们所青睐\cite{mur2015orbslam}。然而，相机本身的感知原理就决定了其对光照条件极为敏感，在光线剧变或缺乏有效纹理特征的场景下，极易导致位姿估计不确定性\cite{engel2014lsd,liu2025post}。近年来，随着激光雷达技术的迭代升级与硬件成本的下探，基于激光的主动式方案日益受到青睐。凭借主动发射脉冲测距的特性，激光雷达几乎免疫环境光照干扰，在三维空间几何测量的精度上具备天然优势\cite{zhang2024LiDARslam}。
-尽管如此，单一模态的激光定位方案仍面临固有的性能瓶颈。主流多线激光雷达的扫描频率受限于10Hz左右，且单帧点云规模庞大，这为后端状态估计的残差构建与迭代优化带来了沉重的计算负荷。尤其当机器人处于高速运动状态时，低采样率会导致相邻帧间的相对位移过大；此时若仅依赖上一时刻的位姿作为优化初值，往往会引入较大的非线性畸变与初始误差，进而加剧求解难度，甚至导致优化发散与局部漂移\cite{behley2018efficient}。
-针对此局限性，引入高频惯性测量单元构建激光-惯性组合里程计，已确立为当前主流的解决范式\cite{wu2025ua}。IMU凭借极高的采样频率，能够通过短时动力学积分，为系统提供高连续性的先验运动学预测\cite{henawy2021deskew}。这一机制不仅大幅弥补了单一激光方案在实时性上的短板，更关键的是，它为激光点云的匹配校准提供了高度贴近真实状态的初始值，从而显著加速了后端优化的收敛过程。基于此，LiDAR与IMU的多传感器融合架构，已实质性地成为当下支撑移动机器人实现高鲁棒自主导航的核心基石\cite{cadena2017past}。
+% 在移动机器人自主环境感知领域，SLAM技术根据其核心传感器种类，主要分为视觉SLAM与激光SLAM两大阵营\cite{durrant2006simultaneous}。发展初期，得益于相机硬件的低成本与易获取性，视觉方案率先被研究学者们所青睐\cite{mur2015orbslam}。然而，相机本身的感知原理就决定了其对光照条件极为敏感，在光线剧变或缺乏有效纹理特征的场景下，极易导致位姿估计不确定性\cite{engel2014lsd,liu2025post}。近年来，随着激光雷达技术的迭代升级与硬件成本的下探，基于激光的主动式方案日益受到青睐。凭借主动发射脉冲测距的特性，激光雷达几乎免疫环境光照干扰，在三维空间几何测量的精度上具备天然优势\cite{zhang2024LiDARslam}。
+% 尽管如此，单一模态的激光定位方案仍面临固有的性能瓶颈。主流多线激光雷达的扫描频率受限于10Hz左右，且单帧点云规模庞大，这为后端状态估计的残差构建与迭代优化带来了沉重的计算负荷。尤其当机器人处于高速运动状态时，低采样率会导致相邻帧间的相对位移过大；此时若仅依赖上一时刻的位姿作为优化初值，往往会引入较大的非线性畸变与初始误差，进而加剧求解难度，甚至导致优化发散与局部漂移\cite{behley2018efficient}。
+% 针对此局限性，引入高频惯性测量单元构建激光-惯性组合里程计，已确立为当前主流的解决范式\cite{wu2025ua}。IMU凭借极高的采样频率，能够通过短时动力学积分，为系统提供高连续性的先验运动学预测\cite{henawy2021deskew}。这一机制不仅大幅弥补了单一激光方案在实时性上的短板，更关键的是，它为激光点云的匹配校准提供了高度贴近真实状态的初始值，从而显著加速了后端优化的收敛过程。基于此，LiDAR与IMU的多传感器融合架构，已实质性地成为当下支撑移动机器人实现高鲁棒自主导航的核心基石\cite{cadena2017past}。
+上述各类机器人普遍以 SLAM 技术作为自主导航的基础\cite{lee2024LiDAR}。SLAM 能够在未知环境中同步完成地图构建与自身定位，使机器人在缺少外部定位基础设施的条件下，仍可完成路径规划、目标跟踪与障碍规避等任务。相比静态实验场景，真实部署环境中常伴随行人穿行、车辆往来等动态干扰，这些非稳定观测会破坏系统对静态环境的建模假设，造成位姿漂移和地图污染，地图的污染还可能会导致后续定位功能的衰退。因此，如何在动态环境中保持定位精度、建图质量和计算效率，仍是当前 SLAM 研究中的关键问题。
+
+按照核心传感器类型，SLAM 主要分为视觉 SLAM 与激光 SLAM 两类\cite{durrant2006simultaneous}。视觉方案因传感器成本较低、获取方便而较早得到广泛研究\cite{mur2015orbslam}，但相机对光照变化和纹理条件较为敏感，在弱纹理或光照剧变场景中容易出现定位退化\cite{engel2014lsd,liu2025post}。相比之下，激光雷达通过主动发射脉冲获取距离信息，对环境光照变化不敏感，在三维几何测量精度方面更具优势\cite{zhang2024LiDARslam}。不过，单激光方案同样存在不足：主流多线激光雷达扫描频率通常在 10\,Hz 左右，单帧点云规模又较大，这会加重后端残差构建与迭代优化的计算负担；当机器人运动速度较高时，相邻帧之间位姿变化明显，仅依赖上一时刻位姿作为初值容易增大非线性误差，进而影响优化稳定性\cite{behley2018efficient}。
+
+为缓解上述问题，激光雷达与高频惯性测量单元的融合逐渐成为主流方案\cite{wu2025ua}。IMU 可通过短时动力学积分提供连续的运动先验\cite{henawy2021deskew}，既能辅助点云去畸变，也能为后端优化提供更合理的初始值，从而改善系统的实时性与鲁棒性。基于这一互补关系，激光-惯性里程计已成为移动机器人自主导航中的重要技术路线\cite{cadena2017past}。
 
 \begin{figure}[htbp]
     \centering
     \captionsetup[bi-second]{skip=20pt}
     \subfloat[无人驾驶出租车\cite{sina_robotaxi}]{
-        \includegraphics[width=0.45\textwidth,height=4.5cm]{img/无人驾驶出租车图片.png}
+        \includegraphics[width=0.45\textwidth,height=5.1cm]{img/无人驾驶出租车图片.png}
         \label{fig:robotaxi}
     }
     \hspace{0.3cm}
     \subfloat[无人快递物流车\cite{shqp_smart_logistics}]{
-        \includegraphics[width=0.45\textwidth,height=4.5cm]{img/智能物流图片.png}
+        \includegraphics[width=0.45\textwidth,height=5.1cm]{img/智能物流图片.png}
         \label{fig:smart_logistics}
     }
     \\[0.3cm]
     \subfloat[工厂搬运AGV\cite{sohu_agv}]{
-        \includegraphics[width=0.45\textwidth,height=4.5cm]{img/AGV搬运机器人.png}
+        \includegraphics[width=0.45\textwidth,height=5.1cm]{img/AGV搬运机器人.png}
         \label{fig:agv_robot}
     }
     \hspace{0.3cm}
     \subfloat[扫地机器人\cite{dashangu_sweeper}]{
-        \includegraphics[width=0.45\textwidth,height=4.5cm]{img/扫地机器人.png}
+        \includegraphics[width=0.45\textwidth,height=5.1cm]{img/扫地机器人.png}
         \label{fig:sweeper_robot}
     }
     \bicaption{生活生产中的移动机器人\vspace{1ex}}{Mobile robots in daily life and production}
     \label{fig:robot_applications}
 \end{figure}
 
+% 尽管激光惯性里程计在融合架构下表现优异，但在复杂作业场景中仍受制于两大核心瓶颈。其一，动态物体的干扰破坏了算法底层的“静态世界假设”\cite{bescos2018dynaslam}。 在物流仓储或城市干道等动态环境中，行人与车辆产生的非平稳观测点若直接代入后端优化，将破坏点云与地图间的几何一致性\cite{huang2021coarse}，导致定位漂移以及地图出现“鬼影”等现象。其二，高维状态估计带来的计算负载挑战。 随着雷达线数的激增，单帧观测规模的膨胀使得后端优化的维度显著提升\cite{kaess2012isam2}。尤其在算力受限的嵌入式平台，传统的高斯-牛顿或列文伯格-马夸尔特算法在最优解附近往往表现出收敛减速现象，多重迭代带来的计算延迟会弱化系统的实时性\cite{nocedal2006numerical}。
 尽管激光惯性里程计在融合架构下表现优异，但在复杂作业场景中仍受制于两大核心瓶颈。其一，动态物体的干扰破坏了算法底层的“静态世界假设”\cite{bescos2018dynaslam}。 在物流仓储或城市干道等动态环境中，行人与车辆产生的非平稳观测点若直接代入后端优化，将破坏点云与地图间的几何一致性\cite{huang2021coarse}，导致定位漂移以及地图出现“鬼影”等现象。其二，高维状态估计带来的计算负载挑战。 随着雷达线数的激增，单帧观测规模的膨胀使得后端优化的维度显著提升\cite{kaess2012isam2}。尤其在算力受限的嵌入式平台，传统的高斯-牛顿或列文伯格-马夸尔特算法在最优解附近往往表现出收敛减速现象，多重迭代带来的计算延迟会弱化系统的实时性\cite{nocedal2006numerical}。
 
 \begin{figure}[H]
@@ -395,7 +364,8 @@ SLAM 通过同步构建环境地图并在其中持续估计机器人自身位姿
     \label{fig:dynamic_map}
 \end{figure}
 
-综合以上分析，通过开展面向动态场景的高效激光惯性SLAM算法研究，不仅在理论层面有助于突破高维状态估计的计算瓶颈与非静态环境假设的底层约束，更在工程层面具有重要且深远的实际意义。首先，提升算法的运行效率能够大幅降低SLAM系统对车载计算单元的算力依赖，为资源受限的嵌入式平台规模化部署提供了可能；其次，有效识别并剔除动态物体不仅能根除定位漂移与地图“鬼影”现象，更为机器人后续的全局路径规划与局部避障提供了干净、可靠的静态环境先验，从而全面提升系统在复杂人机混行场景下的作业安全性与自主导航的鲁棒性。
+综合来看，面向动态场景开展高效激光惯性 SLAM 研究具有明确的理论价值和工程意义。一方面，提升近邻搜索与状态更新效率，有助于降低系统对车载算力的依赖，增强算法在嵌入式平台上的部署能力；另一方面，识别并剔除动态物体能够减轻地图“鬼影”和定位漂移问题，为后续路径规划与局部避障提供更加稳定的静态环境先验，从而提升系统在复杂人机混行场景中的安全性与鲁棒性。
+
 \subsection{国内外研究现状}
 \subsubsection{基于单激光雷达的SLAM算法研究现状}
 基于激光雷达 SLAM 旨在仅依赖单一激光传感器获取的三维空间几何信息，实现移动机器人在未知环境中的位姿估计与地图构建。作为激光 SLAM 研究中的重要方向，其早期研究主要关注于提升点云配准的精度与实时性能 \cite{segal2009generalized,hess2016real,koide2019portable}。
@@ -403,7 +373,7 @@ SLAM 通过同步构建环境地图并在其中持续估计机器人自身位姿
 2014 年，Zhang 等人提出了具有里程碑意义的激光 SLAM 框架 LOAM \cite{zhang2014loam}。该方法通过提取点云中的几何特征，将空间点划分为边缘点与平面点，并基于这些特征完成点云配准以估计机器人位姿，同时利用估计结果逐步构建全局地图。为了进一步提升系统的整体性能，Zhang 等人随后对算法结构进行了改进，将激光里程计与地图优化模块进行解耦，从而在提升计算效率的同时有效降低里程计漂移 \cite{zhang2017low}。LOAM 及其改进方法为后续大量激光 SLAM 研究奠定了基础，研究者围绕计算效率和环境适应能力对 LOAM 框架进行了多方面改进。Shan 等人提出 LeGO-LOAM \cite{shan2018lego}，通过将点云投影为距离图并进行地面与非地面分割，分别利用不同类型的点云特征估计六自由度位姿，从而提升了系统在复杂地形环境中的鲁棒性。随后，Wang 等人提出 F-LOAM \cite{wang2021f}，采用非迭代的两阶段畸变补偿方法替代传统的迭代式点云配准，在保持较好定位性能的同时显著提升了计算效率，其平均处理频率超过 10 Hz，更适用于计算资源受限的嵌入式平台。随后，Pan等人提出 MULLS \cite{pan2021mulls}，利用多度量线性最小二乘实现高效的特征配准系统。
 除了对特征提取和配准策略进行改进外，从配准模型角度出发，Chen 等人提出 NDT-LOAM \cite{chen2021ndt}，在传统正态分布变换（Normal Distributions Transform，NDT）配准框架中引入加权策略，根据点云距离及表面几何特征动态调整配准权重，从而在提高计算效率的同时保持良好的定位精度。针对复杂不平坦地形中地面点误匹配的问题，Seo 等人提出 PaGO-LOAM \cite{seo2022pago}，通过引入 Patchwork \cite{9466396} 地面分割算法实现更加稳定的地面与非地面点分离，从而进一步提高特征提取质量与配准精度。此外，Vizzo等人提出 KISS-ICP \cite{vizzo2023kiss}，证明了简单点对面配准的鲁棒性，而 Dellenbach等人则提出 CT-ICP \cite{dellenbach2022ct}，实现了连续时间的高效里程计。
 
-上述方法均基于人工设计的几何特征与配准规则，在特征提取的泛化能力与对复杂场景的适应性方面存在一定局限。随着深度学习技术的发展，一些研究开始探索将数据驱动的学习方法引入激光里程计，以期通过网络自动学习点云特征表达，弥补手工特征的不足。在全局特征学习方向，Wang 等人提出 EfficientLO-Net \cite{wang2022efficient}，构建了一种端到端的三维激光里程计网络，通过逐层优化掩模自适应地筛选有效点云区域，使特征提取过程更为稳健，进而实现基于点云密度的鲁棒位姿估计。然而，端到端的方法在几何特征稀疏或传感器配置多样的场景下仍面临泛化挑战。为此，Guo 等人提出 E-LOAM \cite{guo2022loam}，在保留局部几何结构约束的基础上，针对特征稀疏场景额外引入点云反射强度信息作为补充描述子，通过融合强度梯度特征与几何特征共同驱动配准，有效缓解了单一几何信息不足时的定位退化问题。总体来看，基于深度学习的激光里程计在特征表达丰富性上具有一定优势，但推理开销相对较高，且对训练数据的依赖也限制了其在嵌入式平台上的轻量化部署，这在一定程度上制约了该类方法在实际工程中的应用推广。
+上述方法均基于人工设计的几何特征与配准规则，在特征提取的泛化能力与对复杂场景的适应性方面存在一定局限。随着深度学习技术的发展，一些研究开始探索将数据驱动的学习方法引入激光里程计，以期望通过网络自动学习点云特征表达，弥补手工特征的不足。在全局特征学习方向，Wang 等人提出 EfficientLO-Net \cite{wang2022efficient}，构建了一种端到端的三维激光里程计网络，通过逐层优化掩模自适应地筛选有效点云区域，使特征提取过程更为稳健，进而实现基于点云密度的鲁棒位姿估计。然而，端到端的方法在几何特征稀疏或传感器配置多样的场景下仍面临泛化挑战。为此，Guo 等人提出 E-LOAM \cite{guo2022loam}，在保留局部几何结构约束的基础上，针对特征稀疏场景额外引入点云反射强度信息作为补充描述子，通过融合强度梯度特征与几何特征共同驱动配准，有效缓解了单一几何信息不足时的定位退化问题。总体来看，基于深度学习的激光里程计在特征表达丰富性上具有一定优势，但推理开销相对较高，且对训练数据的依赖也限制了其在嵌入式平台上的轻量化部署，这在一定程度上制约了该类方法在实际工程中的应用推广。
 
 总体而言，单激光雷达 SLAM 在算法架构和配准策略方面已取得显著进展，但受制于激光雷达自身的物理特性，其定位精度与实时性提升仍存在固有瓶颈：10\,Hz 左右的低扫描频率在高速运动场景下易引入较大初值误差，而几何特征稀疏的环境中有效约束不足则会加剧累积漂移。IMU 的高频采样特性可在激光帧间持续提供运动先验，有效压缩初值误差并为退化场景补充运动学约束，与激光雷达形成天然互补。正是基于这一互补特性，激光-惯性多传感器融合逐渐成为里程计研究的主流方向；在此基础上，部分研究进一步将相机纳入融合框架，通过视觉纹理信息与激光点云的几何精度相互补充，以期在更复杂的场景下获得更全面的环境感知能力。
 \subsubsection{基于多传感器融合的激光SLAM算法研究现状}
@@ -438,7 +408,7 @@ Bai等提出Faster-LIO\cite{bai2022faster}，以增量式体素地图替代KD树
 
 
 深度学习驱动的动态剔除策略性能高度依赖训练数据的完备性，且推理开销较大（如VoxelNet \cite{zhou2018voxelnet}或Point Transformer \cite{zhao2021point}等复杂模型的计算量随点云规模显著增加），难以满足 SLAM 系统对轻量化与低延时的要求\cite{rosinol2020kimera}。与此同时，在提升系统配准精度方面，研究者也提出了基于显式几何特征的高效方法，如IMLS-SLAM \cite{deschaud2018imls}。即便如此，在动态场景下，研究者逐渐转向基于几何可见性一致性的无训练方案，沿着检测精度、系统集成与计算效率三条主线持续演进。
-在检测精度层面，Kim 等提出 Removert\cite{kim2020remove}，以多分辨率距离图的可见性比较为核心，采用先保守移除、再逐步恢复的双阶段策略，在剔除动态点的同时有效降低静态点误删率，为后续工作建立了基准；Lim 等在此基础上提出 ERASOR2\cite{lim2023erasor2}，通过占据栅格提议与实例级判别机制进一步精细化动静态区域划分，在兼顾剔除效果的同时最大限度保留静态结构。该策略较 Removert 更适合在线场景，但仍属独立模块，与里程计系统尚未形成紧耦合。“先移除后恢复”的策略先保守剔除潜在动态点，再逐步恢复被误删的静态点，从而提高静态地图构建的可靠性。
+在检测精度层面，Kim 等提出 Removert\cite{kim2020remove}，以多分辨率距离图的可见性比较为核心，采用先保守移除、再逐步恢复的双阶段策略，在剔除动态点的同时有效降低静态点误删率，为后续工作建立了基准；Lim 等在此基础上提出 ERASOR2\cite{lim2023erasor2}，通过占据栅格方法与实例级判别机制进一步精细化动静态区域划分，在兼顾剔除效果的同时最大限度保留静态结构。该策略较 Removert 更适合在线场景，但仍属独立模块，与里程计系统尚未形成紧耦合。
 在系统集成层面，Wang 等提出 DRR-LIO\cite{wang2023drr}，将动态区域剔除直接嵌入 LIO-SAM 框架，以垂直体素高度描述子结合 IMU 预积分实现前端动态检测与后端位姿优化的联动，率先实现了动态剔除与里程计的紧耦合集成。
 然而上述方法仅在单一模块内处理动态点，难以兼顾实时性与地图纯净度。Zhou 等\cite{zhou2023LiDAR}为此构建了前端可见性分析与后端多帧融合相结合的双阶段建图系统，在两个层次上协同抑制动态干扰，取得了更优的平衡。
 在计算效率层面，随着实时部署需求的提升，研究者着力压缩运算开销。
@@ -448,7 +418,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 
 
 \subsection{本课题的主要研究内容及安排}
-课题针对激光惯性SLAM后端计算速度慢，动态环境下地图构建存在“鬼影”，进而导致定位失准的问题展开研究。针对计算效率问题，提出了一种能够快速剪枝的体素地图代替传统KD树地图结构用于加快离近点查找以及点云残差构建，此外，引入Anderson加速算法代替传统高斯牛顿迭代方案。其次为了解决动态环境下的“问题”，提出一种基于几何标签一致性与先验约束的动态物体识别剔除算法。最后将所提出算法进行继承，并基于自搭建平台在校园环境下进行部署验证算法的可行性与有效性。
+本文针对激光惯性 SLAM 后端计算开销较大，以及动态环境中地图易出现“鬼影”并影响定位精度的问题展开研究。围绕计算效率，提出一种带快速剪枝机制的体素地图结构来替代传统 KD 树，以加快近邻点搜索和点云残差构建；同时引入 Anderson 加速算法，替代传统的高斯牛顿迭代方案。围绕动态干扰问题，提出一种基于几何标签一致性与先验约束的动态物体识别剔除算法。最后，将上述方法集成到自建平台中，并在校园场景下完成部署验证。
 本文各章节的组织结构图如图~\ref{fig:structure}，具体内容安排如下：
 \begin{figure}[H]
   \centering
@@ -456,33 +426,32 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
   \bicaption{章节结构关系图\vspace{1ex}}{Structure of this paper}
   \label{fig:structure}
 \end{figure}
-\newpage
 
-第一章为绪论部分，本章主要阐述了本课题的研究背景及其在学术与工程应用中的重要意义。首先，从移动机器人与自主导航技术的发展需求切入，深入剖析了激光惯性里程计在结构化工况下的核心优势以及面临的计算效率与动态干扰两大瓶颈。
+第一章为绪论部分，本章主要阐述了本课题的研究背景及其在学术与工程应用中的重要意义。首先，从移动机器人与自主导航技术的发展需求切入，阐述了激光惯性里程计在结构化工况下的核心优势以及面临的计算效率与动态干扰两大瓶颈。
 其次，系统梳理了国内外在单/多传感器融合激光SLAM框架，以及基于数据驱动和几何可见性的动态点云剔除算法等方面的研究现状，指出了现有技术在提高定位频率及非静态环境特征时的局限性，并引出本文的研究内容。
 
-第二章主要介绍了本课题所使用的核心传感器模型与算法框架基础。首先，详细阐述了多线激光雷达与惯性测量单元的工作原理及其数学观测模型。随后，介绍了激光-惯性紧耦合 LIO 系统的整体处理流程，包括数据预处理与时间戳对齐、IMU 前向传播、基于误差状态卡尔曼滤波的状态更新，以及点云残差构建与地图维护等关键环节。上述内容构成了后续章节算法设计与改进的理论基础。
+第二章主要介绍了本课题所使用的核心传感器模型与算法框架。首先，详细阐述了多线激光雷达与惯性测量单元的工作原理及其数学观测模型。随后，介绍了激光-惯性紧耦合 LIO 系统的整体处理流程，包括数据预处理与时间戳对齐、IMU 前向传播、基于误差状态卡尔曼滤波的状态更新，以及点云残差构建与地图维护等关键环节。上述内容构成了后续章节算法设计与改进的理论基础。
 
 第三章针对激光惯性紧耦合里程计的计算效率问题展开研究。
-为提升近邻搜索效率，本章提出增量式体素地图结构，取代传统KD树，并设计基于体素边界几何特征的快速剪枝策略，通过提前剔除无效候选体素，显著降低残差构建的计算量。
-为加速迭代收敛，引入Anderson混合加速方法，利用历史残差信息构造加速步，在不改变原有系统模型的前提下有效压缩迭代次数。
-最后，在NCLT\cite{ncarlevaris-2015a}数据集上从近邻搜索效率、迭代收敛性能及整体运行速度等方面对所提方法进行验证，并与基线算法对比轨迹定位精度。
+为提升近邻搜索效率，本章使用增量式体素地图结构，取代传统KD树，并设计基于体素边界几何特征的快速剪枝策略，通过提前剔除无效候选体素，显著降低残差构建的计算量。
+为加速迭代收敛，引入Anderson混合加速方法，利用历史残差信息优化加速方向，在不改变原有系统模型的前提下有效提高了迭代效率。
+最后，在NCLT\cite{ncarlevaris-2015a}数据集上从近邻搜索效率、迭代收敛性能及整体运行速度等方面对所提方法进行验证。
 
 第四章针对动态环境下点云地图“鬼影”与定位失准问题展开研究。
 采用体素降采样与统计滤波离群点过滤，精简原始点云以降低后续计算量。
-随后基于动态物体在地面运动的先验假设，构建距离图并进行地面标签化；随后沿标签边界对非地面点执行BFS连通域聚类，获得疑似动态点云簇。
+随后基于动态物体在地面运动的先验假设，构建距离图并进行地面标签化；之后沿标签边界对非地面点执行BFS连通域聚类，获得疑似动态点云簇。
 在动态物体识别阶段，对候选簇进行三维聚类与包围盒拟合，结合尺寸先验过滤不合理结果，并通过相邻帧数据关联完成二次确认与剔除。
 最后，通过仿真实验平台和公开数据集上对算法进行验证，证明算法在动态场景中的有效性。
 
-第五章主要包括平台搭建与系统验证两部分工作。首先完成面向实车部署的实验平台搭建与软硬件集成，具体包括基于 Autolabor Pro 移动机器人的硬件系统构建、
+第五章主要包括平台搭建与系统验证两部分。首先对实车部署所需平台进行搭建并完成了软硬件集成，具体包括基于 Autolabor Pro 移动机器人的硬件系统平台搭建、
 激光雷达与 IMU 等传感器标定，以及基于 ROS2 的算法模块集成与通信链路配置。随后在校园动态场景下开展实车部署实验，展示系统在线运行稳定性、轨迹与建图可视化结果，
 以及动态物体识别前后的静态地图对比分析，以验证所提方法的工程可行性与集成有效性。
 
 第六章为全文的总结与展望。首先对本课题就紧耦合 LIO 系统计算效率优化、动态场景下运动目标检测与剔除两条主线所做的工作进行回顾，梳理各章节的主要方法与实验结论。最后结合实验问题分析现有方法的局限，并提出后续改进思路与研究方向。
 \newpage
 \section{传感器模型与算法框架介绍}
-本章围绕激光惯性SLAM系统的实现基础展开，先给出关键传感器的观测模型与误差建模方法，再介绍本课题算法的整体流程与模块关系。
-通过统一的建模与框架描述，为后续高效里程计优化和动态物体识别算法的设计与实现提供支撑。
+本章围绕激光惯性SLAM系统的实现基础展开，先给出关键传感器的数学模型与测量原理，再介绍通用激光惯性里程计算法的整体流程与模块关系。
+通过统一的建模与框架描述，为后续高效里程计优化和动态物体识别算法的设计与实现提供理论支持。
 \subsection{传感器模型}
 \subsubsection{激光雷达传感器模型}
 旋转机械式激光雷达通常通过飞行时间法或三角测距法获取距离。
@@ -553,7 +522,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 
 \subsubsection{惯性传感器模型}
 惯性传感器在算法中主要负责测量物体的加速度和角速度，其能够测量的本质在于其内置的加速度计和陀螺仪。
-加速度计的传感机理本质上是基于牛顿第二定律对惯性力进行测定。高性能加速度计通常采用闭环控制系统以提升线性度与动态范围，其物理模型如图~\ref{fig:accelerometer_principle} 所示。
+加速度计的传感机理是基于牛顿第二定律对惯性力进行测定。高性能加速度计通常采用闭环控制系统以提升线性度与动态范围，其物理模型如图~\ref{fig:accelerometer_principle} 所示。
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.7\textwidth]{img/imu_acc.png}
@@ -612,15 +581,15 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 （1）点云去畸变
 
 点云去畸变实际上用到了前向传播后的数据，但由于仍然是对雷达数据计算前的必要步骤，因此纳入预处理部分进行讲述。
-整个点云去畸变的过程如图~\ref{fig:Distortion_Correction}。由于雷达扫描周期内位姿的持续变化，去畸变采用双向传播策略。
+整个点云去畸变的过程如图~\ref{fig:Distortion_Correction}。由于雷达扫描周期内位姿会持续变化，去畸变采用双向传播策略。
 
-首先是前线传播阶段，该阶段旨在为去畸变提供基础位姿序列。以扫描周期起始时刻 $t_{k}$ 的状态 $\mathbf{x}_{k}$ 为初值，沿时间正向对 IMU 测量值 $\mathbf{u}_i$ 进行数值积分：
-其中，$\boxplus$ 表示状态流形$SO(3)$（$SO(3)$表示三维旋转群，即所有$3\times3$正交且行列式为$1$的旋转矩阵构成的流形空间）上的广义加法，$f(\cdot)$ 为系统状态转移函数，而 $\Delta t$ 则代表相邻 IMU 采样的时间间隔。通过逐步递推，系统可获得扫描结束时刻 $t_k+1$ 的预测状态 $\bar{\mathbf{x}}_k+1$，并同时缓存该周期内所有 IMU 时刻的中间位姿序列，以供后续反向回溯使用。
+首先是前向传播阶段，该阶段旨在为去畸变提供基础位姿序列。以扫描周期起始时刻 $t_{i}$ 的状态 $\mathbf{x}_{i}$ 为初值，沿时间正向对 IMU 测量值 $\mathbf{u}_i$ 进行数值积分：
+其中，$\boxplus$ 表示状态流形$SO(3)$（$SO(3)$表示三维旋转群）上的广义加法，$f(\cdot)$ 为系统状态转移函数，而 $\Delta t$ 则代表相邻 IMU 采样的时间间隔。通过逐步递推，系统可获得扫描结束时刻 $t_{i+1}$ 的预测状态 $\bar{\mathbf{x}}_{i+1}$，并缓存该扫描周期内各 IMU 时刻对应的中间位姿序列，以供后续反向回溯使用。
 \begin{equation}
 \mathbf{x}_{i+1} = \mathbf{x}_i \boxplus \left( \Delta t \cdot f(\hat{\mathbf{x}}_i, \mathbf{u}_i, \mathbf{0}) \right)\text{,}
 \label{eq:forward_propagation_refined}
 \end{equation}
-接着是反向传播，反向传播阶段以帧结束时刻 $t_k$ 的预测状态 $\bar{\mathbf{x}}_k$ 为起点，沿时间轴逆向回溯计算每个雷达点采集时刻的相对位姿，其反向递推公式为：
+接着是反向传播，反向传播阶段以帧结束时刻 $t_j$ 的预测状态 $\bar{\mathbf{x}}_j$ 为起点，沿时间轴逆向回溯计算每个雷达点采集时刻的相对位姿，其反向递推公式为：
 \begin{equation}
 \mathbf{x}_{j-1} = \mathbf{x}_j \boxplus \left( -\Delta t \cdot f(\hat{\mathbf{x}}_j, \mathbf{u}_j, \mathbf{0}) \right)\text{.}
 \end{equation}
@@ -640,8 +609,7 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
 
 （2）激光雷达-IMU数据关联
 
-由于激光雷达与IMU具有不同的输出频率，因此如何在在算法中处理同一时刻的两个数据用于进行计算十分重要，系统打包两者数据的流程如图~\ref{fig:measure_data}所示。算法在前端维护了一个异步数据缓冲队列，并统一以当前雷达点云帧的扫描结束时刻作为基准边界。系统会将时间戳落在“上一帧点云结束时刻”与“当前帧点云结束时刻”区间内的所有IMU数据提取出来，与当前雷达帧进行绑定。考虑到不同硬件底层时钟触发的独立性，雷达帧的起止时间戳通常无法与IMU的离散采样点绝对重合。针对这种处于采样间隙的“边缘时刻”，如果直接采用就近取整的粗略匹配方法，不可避免地会引入离散化带来的时间截断误差。为此，在雷达帧边界处使用了基于时间跨度比例的线性插值算法。具体而言，当雷达扫描边界时刻恰好落在前后两个相邻的IMU采样点之间时，算法会根据该时刻距离左右两个IMU时间戳的差值权重，
-对陀螺仪的角速度和加速度计的线加速度进行线性加权，进而“虚拟”出一个精确对应雷达边界时刻的IMU状态点。
+由于激光雷达与 IMU 的输出频率不同，如何完成同一时间区间内的数据对齐是系统实现中的关键步骤，系统打包两者数据的流程如图~\ref{fig:measure_data}所示。
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{img/measure_data.png}
@@ -649,9 +617,12 @@ Yuan 等\cite{yuan2025LiDAR}以快速地面分割生成二值语义标签，利�
   \label{fig:measure_data}
 \end{figure}
 
+算法在前端维护异步数据缓冲队列，并以当前雷达点云帧的扫描结束时刻作为基准边界。时间戳位于“上一帧点云结束时刻”与“当前帧点云结束时刻”之间的 IMU 数据，会被统一提取出来与当前雷达帧绑定。考虑到不同硬件时钟彼此独立，雷达帧边界时刻通常不会与 IMU 离散采样时刻完全重合。若直接采用就近取整方式匹配，会引入额外的时间截断误差。为此，本文在雷达帧边界处采用基于时间比例的线性插值方法：当雷达扫描边界落在两个相邻 IMU 采样点之间时，按照时间差权重对角速度和线加速度进行线性插值，从而构造出与雷达边界时刻对应的 IMU 状态。通过该处理，可保证传感器测量在统一时间基准下完成对齐，提高多传感器时序同步精度，并为后续 IMU 预积分、状态传播及点云去畸变提供更加准确的初始条件。同时，该方法避免了因异步采样造成的状态跳变问题，增强了系统在高频运动或传感器时间偏差存在情况下的鲁棒性，有利于提升紧耦合激光惯性里程计整体状态估计精度。
+
 \subsubsection{IMU前向传播与状态预测}
 
 IMU前向传播模块在激光-惯性紧耦合LIO系统中具有两个重要作用：一是为系统提供快速实时的位姿输出，二是传播误差状态协方差矩阵，为后续卡尔曼滤波更新提供先验信息。
+
 记$G$为全局坐标系，$I$为IMU坐标系；${^G\mathbf{R}}_I$表示$I$系到$G$系的旋转矩阵，${^G\mathbf{v}}_I$与${^G\mathbf{p}}_I$分别为IMU在$G$系下的速度与位置。$\boldsymbol{\omega}_m$和$\mathbf{a}_m$分别为陀螺仪与加速度计测量值，$\mathbf{b}_\omega$和$\mathbf{b}_a$分别为对应零偏，$\mathbf{n}_\omega$和$\mathbf{n}_a$为测量白噪声，${^G\mathbf{g}}$为重力向量。
 载体在全局坐标系下的连续时间动力学模型为：
 \begin{equation}
@@ -738,25 +709,26 @@ IMU前向传播模块在激光-惯性紧耦合LIO系统中具有两个重要作�
     \bicaption{特征点残差构建示意图\vspace{1ex}}{Schematic diagram of feature point residual construction}
     \label{fig:lidar_ranging3}
 \end{figure}
-如图\ref{fig:lidar_ranging3}为边缘特征点残差构建示意图，其残差定义为该点到其对应直线的垂直距离。设当前帧中的特征点$\mathbf{p}$经位姿变换后投影到全局坐标系得到$\mathbf{p}$，在局部地图中通过最近邻搜索找到若干共线点，利用主成分分析拟合得到直线方向向量$\mathbf{r}$及直线上一点$\mathbf{n}$。点到线距离可表示为：
+如图\ref{fig:lidar_ranging3}为边缘特征点残差构建示意图，其残差定义为该点到其对应直线的垂直距离。设当前帧中的特征点为$\mathbf{p}$，经位姿变换后在全局坐标系中的坐标为$\mathbf{p}^{G}$，在局部地图中通过最近邻搜索找到若干共线点，利用主成分分析拟合直线方向向量$\mathbf{r}$及直线上一点$\mathbf{n}$。点到线距离可表示为：
 \begin{equation}
-    d_{\text{line}} = \|(\mathbf{p} - \mathbf{n}) \times \mathbf{r}\|\text{,}
+    % d_{\text{line}} = \|(\mathbf{p} - \mathbf{n}) \times \mathbf{r}\|\text{,}
+    d_{\text{line}} = \|(\mathbf{p}^{G} - \mathbf{n}) \times \mathbf{r}\|\text{,}
     \label{eq:point_to_line_distance}
 \end{equation}
-其中$\times$表示向量叉乘运算。该残差的物理意义为点$\mathbf{p}^G$偏离直线的垂直距离，当位姿估计准确时，边缘点应落在其对应的直线特征上，残差趋近于零。
+其中$\times$表示向量叉乘运算。该残差反映点$\mathbf{p}^{G}$偏离拟合直线的垂直距离，当位姿估计准确时，边缘点应落在其对应的直线特征上，残差趋近于零。
 
-图\ref{fig:lidar_ranging3}为平面特征点，残差定义为该点到对应平面的垂直距离。在局部地图中搜索若干共面点，通过最小二乘拟合得到平面法向量$\mathbf{n}$及平面一点$\mathbf{r}$。点到面距离表示为：
+图\ref{fig:lidar_ranging3}为平面特征点，对平面特征点，残差定义为变换后点到对应平面的垂直距离。在局部地图中搜索若干共面点，通过最小二乘拟合得到平面法向量$\mathbf{n}$及平面一点$\mathbf{r}$。点到面距离表示为：
 \begin{equation}
-    d_{\text{plane}} = |(\mathbf{p} - \mathbf{r}) \cdot \mathbf{n}|\text{,}
+    d_{\text{plane}} = |(\mathbf{p}^{G} - \mathbf{r}) \cdot \mathbf{n}|\text{,}
     \label{eq:point_to_plane_distance}
 \end{equation}
-其中$\cdot$表示向量点乘运算。该残差刻画了点$\mathbf{p}$沿平面法向量方向的偏移量，理想情况下平面点应位于拟合平面上，使残差最小化。
+其中$\cdot$表示向量点乘运算。该残差刻画了点$\mathbf{p}^{G}$沿平面法向量方向的偏移量，理想情况下平面点应位于拟合平面上，使残差最小化。
 将上述几何残差统一表示为观测方程形式：
 \begin{equation}
     \mathbf{z} = h(\mathbf{x}) + \mathbf{v}\text{,}
     \label{eq:observation_model}
 \end{equation}
-其中$\mathbf{z}$为残差观测，理论为零，$h(\mathbf{x})$为关于状态$\mathbf{x}$的非线性观测函数，$\mathbf{v}$为观测噪声。
+其中$\mathbf{z}$为观测量，在本问题中可理解为期望残差为零的观测约束，$h(\mathbf{x})$为关于状态$\mathbf{x}$的非线性观测函数，$\mathbf{v}$为观测噪声。
 
 （2） 状态更新
 
@@ -825,7 +797,7 @@ IMU前向传播模块在激光-惯性紧耦合LIO系统中具有两个重要作�
 通过上述机制，系统在保证定位精度的同时，实现了高效的地图表示与维护。局部地图为实时配准提供快速查询，全局地图则支持长时轨迹回溯与闭环检测等功能。
 
 \subsection{本章小结}
-本章首先对本课题所使用的核心传感器激光雷达和惯性传感器的数学模型和测量原理进行了介绍，随后针对激光-惯性紧耦合SLAM算法的完整流程进行了系统分析。首先介绍了传感器数据的预处理与时间同步机制，确保多源数据的时空一致性；其次详细阐述了以卡尔曼滤波为核心的状态估计框架，包括IMU前向传播构成的预测方程与点云几何残差构成的观测方程；最后说明了局部地图与全局地图的构建与维护策略。上述内容为后续系统优化研究奠定了理论与方法基础。
+本章首先对本课题所使用的核心传感器激光雷达和惯性传感器的数学模型和测量原理进行了介绍，随后针对激光-惯性紧耦合SLAM算法的完整流程进行了系统分析。首先介绍了传感器数据的预处理与时间同步机制，确保多源数据运算时的时间同步；其次阐述了以卡尔曼滤波为核心的状态估计框架，包括IMU前向传播构成的预测方程与点云几何残差构成的观测方程；最后说明了局部地图与全局地图的构建与维护策略。上述内容为后续系统优化研究奠定了理论与方法基础。
 \newpage
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% 第三章
@@ -835,16 +807,16 @@ IMU前向传播模块在激光-惯性紧耦合LIO系统中具有两个重要作�
 激光-惯性紧耦合里程计系统能否满足实时性要求，很大程度上取决于其计算效率。根据第二章的分析，后端状态更新是整个系统的核心环节，它以IMU前向传播给出的状态预测作为初始值，通过点云残差构建和迭代优化来求解最优状态估计。在这一过程中，点云最近邻查找与残差构建、基于非线性优化的迭代求解是两个主要的计算密集型环节，它们的效率直接决定了系统能否达到实时性能指标。为此，有必要对现有方法进行深入剖析，找出其中的效率瓶颈。
 
 \subsubsection{基于KD树的最近邻搜索方法分析}
-激光里程计在构建残差时，需要为当前帧中的每个特征点在局部地图内找到对应的最近邻点，进而建立点到面或点到线的几何约束。为了加速这一查找过程，传统方法普遍采用KD树作为空间索引结构。
+激光里程计在构建残差时，需要为当前帧中的每个特征点在局部地图内找到对应的最近邻点，进而建立点到面或点到线的几何约束。为了加速这一查找过程，传统方法通常采用KD树作为空间索引结构。
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.85\textwidth]{img/kdtree_construction.png}
   \bicaption{KD树构建过程（二维示例）\vspace{1ex}}{KD-Tree construction process (2D example)}
   \label{fig:kdtree_construction}
 \end{figure}
-KD树通过递归划分空间组织点云数据，三维场景下在$x$、$y$、$z$轴间循环选择分割维度。其优势是结构清晰、查询效率高，但构建阶段仍需$O(n\log n)$时间和$O(n)$存储开销。
+KD树通过递归划分空间组织点云数据，三维场景下在$x$、$y$、$z$轴间循环选择分割维度。其优势是结构清晰、查询效率高。
 
-最近邻查询时，KD树先沿分割路径向下搜索，再在回溯阶段依据“点到分割平面距离”决定是否访问另一侧子空间。平衡情况下平均复杂度约为$O(\log n)$，但在分布不均或树结构退化时可退化至$O(n)$。
+最近邻查询时，KD树先沿分割路径向下搜索，再在回溯阶段依据“点到分割平面距离”决定是否访问另一侧子空间。平衡情况下平均复杂度约为$O(\log n)$，但在分布不均或树结构退化时容易退化至$O(n)$。
 
 \begin{figure}[H]
   \centering
@@ -877,7 +849,7 @@ KD树通过递归划分空间组织点云数据，三维场景下在$x$、$y$、
   \label{fig:traditional_iteration}
 \end{figure}
 
-总体来看，传统迭代方法工程成熟，但主要依赖当前迭代点信息，对历史迭代序列$\{\mathbf{x}^0,\mathbf{x}^1,\ldots,\mathbf{x}^k\}$利用不足，导致在复杂场景下收敛效率受限。这一问题也是后续引入 Anderson 加速的主要出发点。
+总体来看，传统迭代方法工程成熟，但主要依赖当前迭代点信息，对历史迭代序列利用不足，导致在复杂场景下收敛效率受限。
 
 \subsection{基于快速剪枝策略的体素地图}
 针对传统 KD 树需要频繁析构重建的问题，本章采用增量式体素地图作为地图索引结构。体素地图将空间划分为均匀的三维网格，点云可依据全局坐标直接计算所属体素索引，近邻查找时通过索引快速定位候选点，扩张时也仅需插入新体素而无需修改已有结构。
@@ -961,7 +933,7 @@ b_{\max,k}, & \text{if } q_k > b_{\max,k}
   \label{fig:sphere_voxel_intersection}
 \end{figure}
 
-图\ref{fig:sphere_voxel_intersection}以二维情况为例说明相交判定的几何原理。图中展示了三种典型情况：(a) 查询点$\mathbf{q}$位于体素外部，最近点$\mathbf{p}_{\text{closest}}$位于体素边界上，此时需计算两点距离并于搜索半径进行比较来判断是否相交，此图为相交情况因此需要纳入该体素进行临近点查找；(b) 查询点位于体素内部，最近点与查询点重合，必然相交；(c) 查询点距离体素较远，最近点距离超过搜索半径$r$，不相交。通过计算$\mathbf{q}$到$\mathbf{p}_{\text{closest}}$的欧氏距离，即可判定球体与体素的相交关系。
+图\ref{fig:sphere_voxel_intersection}以二维情况为例说明相交判定的几何原理。图中展示了三种典型情况：(a) 查询点$\mathbf{q}$位于体素外部，最近点$\mathbf{p}_{\text{closest}}$位于体素边界上，此时需计算两点距离并与搜索半径进行比较来判断是否相交，此图为相交情况因此需要纳入该体素进行临近点查找；(b) 查询点位于体素内部，最近点与查询点重合，必然相交；(c) 查询点距离体素较远，最近点距离超过搜索半径$r$，不相交。通过计算$\mathbf{q}$到$\mathbf{p}_{\text{closest}}$的欧氏距离，即可判定球体与体素的相交关系。
 % 计算查询点到最近点的距离：
 % \begin{equation}
 % d_{\min} = \|\mathbf{q} - \mathbf{p}_{\text{closest}}\|_2 = \sqrt{\sum_{k \in \{x,y,z\}} (q_k - p_{\text{closest},k})^2}
@@ -998,51 +970,17 @@ b_{\max,k}, & \text{if } q_k > b_{\max,k}
 
 \subsubsection{Anderson原理及在算法中的适配}
 
-% Anderson加速的核心思想是将不动点迭代问题转化为最小化残差的优化问题。设系统后端更新过程中的不动点迭代方程为：
-% \begin{equation}
-% \mathbf{x}^{k+1} = {g}(\mathbf{x}^k)\text{,}
-% \end{equation}
-% 其中${g}(\cdot)$为迭代函数。定义残差为${f}(\mathbf{x}) = {g}(\mathbf{x}) - \mathbf{x}$，则不动点$\mathbf{x}^*$满足${f}(\mathbf{x}^*) = \mathbf{0}$。传统不动点迭代直接使用$\mathbf{x}^{k+1} = {g}(\mathbf{x}^k)$进行更新，每次迭代仅依赖当前点的信息。Anderson加速的创新之处在于充分利用前几次迭代积累的历史信息来构造更优的迭代点。
-
-% % 如图\ref{fig:anderson_principle}所示，Anderson加速保存了历史迭代序列$\{\mathbf{x}^{k-m}, \ldots, \mathbf{x}^k\}$及其对应的更新方向$\{\Delta\mathbf{g}^{k-m}, \ldots, \Delta\mathbf{g}^k\}$，其中$\Delta\mathbf{g}^i = \mathbf{g}^i - \mathbf{x}^i$表示第$i$次迭代的更新方向。通过对这些历史方向进行线性组合，Anderson加速能够构造出一个综合考虑了多步迭代信息的搜索方向，从而更快地逼近不动点。
-
-% % \begin{figure}[H]
-% %   \centering
-% %   \includegraphics[width=0.65\textwidth]{img/anderson_principle.png}
-% %   \bicaption{Anderson加速原理示意图\vspace{1ex}}{Anderson Acceleration Principle}
-% %   \label{fig:anderson_principle}
-% % \end{figure}
-
-% 设当前已完成$k$次迭代，记历史迭代点为$\{\mathbf{x}^{k-m_k+1}, \ldots, \mathbf{x}^k\}$，对应的函数值为$\{\mathbf{g}^{k-m_k+1}, \ldots, \mathbf{g}^k\}$，其中$\mathbf{g}^i = \mathbf{g}(\mathbf{x}^i)$，$m_k = \min(m, k)$为实际使用的历史数据长度。Anderson加速通过求解如下约束优化问题来确定最优组合系数：
-% \begin{equation}
-% \min_{\boldsymbol{\alpha}} \left\| \sum_{i=0}^{m_k} \alpha_i \mathbf{f}^{k-m_k+i} \right\|^2, \quad \text{s.t.} \quad \sum_{i=0}^{m_k} \alpha_i = 1
-% \end{equation}
-% 其中$\mathbf{f}^i = \mathbf{g}^i - \mathbf{x}^i$为第$i$次迭代的残差。该优化问题的目标是找到一组权重系数，使得历史残差的加权组合范数最小，从而获得更接近不动点的估计。
-
-% 为了求解上述约束优化问题，引入差分形式以消除约束条件。令$\Delta\mathbf{f}^i = \mathbf{f}^{k-m_k+i} - \mathbf{f}^{k-m_k}$，$\Delta\mathbf{g}^i = \mathbf{g}^{k-m_k+i} - \mathbf{g}^{k-m_k}$，则优化问题等价于求解如下正规方程：
-% \begin{equation}
-% \mathbf{M}\boldsymbol{\theta} = \mathbf{b}\text{.}
-% \end{equation}
-% 其中 $M_{ij}=(\Delta\mathbf{f}^i)^T\Delta\mathbf{f}^j$，
-% $\mathbf{b}=[(\Delta\mathbf{f}^1)^T\mathbf{f}^k,\dots,(\Delta\mathbf{f}^{m_k})^T\mathbf{f}^k]^T$，$\mathbf{M} \in \mathbb{R}^{m_k \times m_k}$ 为 Gram 矩阵求解得到系数 $\boldsymbol{\theta}=[\theta_1,\dots,\theta_{m_k}]^T$ 后，新的迭代点按
-% $\mathbf{x}^{k+1} = \mathbf{g}^k - \sum_{i=1}^{m_k} \theta_i \Delta\mathbf{g}^i$
-% 更新。
-
-% % 这一更新公式的几何意义如图\ref{fig:anderson_principle}所示：从当前的高斯-牛顿更新点$\mathbf{g}^k$出发，沿着历史更新方向$\Delta\mathbf{g}^i$的线性组合进行修正，得到加速后的迭代点$\mathbf{x}^{k+1}$。通过这种方式，Anderson加速能够利用目标函数在迭代过程中的历史信息，避免传统方法的锯齿状路径，从而提高收敛速度。
-
-% 算法\ref{alg:anderson_update}展示了完整的实现流程。其核心思路在于每轮迭代前先执行普通高斯-牛顿迭代获得候选更新点$\mathbf{g}^k$，随后基于历史迭代序列构建差分矩阵$\Delta\mathbf{F}$和$\Delta\mathbf{G}$，通过最小二乘求解得到组合系数$\boldsymbol{\theta}$，最终沿历史方向的加权组合进行修正。为确保数值鲁棒性，求解过程引入了自适应正则化策略。
-Anderson加速的核心思想是将不动点迭代问题转化为一个最小化残差的优化问题。设系统后端更新过程中的不动点迭代方程为：
+Anderson 加速的核心思想是将不动点迭代问题转化为残差最小化问题。设系统后端更新过程中的不动点迭代方程为：
 \begin{equation}
 \mathbf{x}^{k+1} = g(\mathbf{x}^k),
 \end{equation}
-其中${g}(\cdot)$为迭代函数。定义残差为${f}(\mathbf{x}) = {g}(\mathbf{x}) - \mathbf{x}$，则不动点$\mathbf{x}^*$满足${f}(\mathbf{x}^*) = \mathbf{0}$。传统不动点迭代直接使用$\mathbf{x}^{k+1} = {g}(\mathbf{x}^k)$进行更新，每次迭代仅依赖当前点的信息。Anderson加速的创新之处在于充分利用前几次迭代积累的历史信息来构造更优的迭代点。
-
-Anderson加速的创新之处在于充分利用前几次迭代积累的历史信息来构造更优的迭代点。它不再局限于单一的当前更新方向，而是通过对多步历史残差进行线性组合，寻找一个能使组合残差范数最小的权重系数，从而获得更接近不动点的搜索方向。这种策略本质上是在不动点迭代框架下引入了一种类似准牛顿方法的加速机制，能够显著提升收敛速度和稳定性。
-设当前已完成$k$次迭代，记历史迭代点为${\mathbf{x}^{k-m_k+1}, \ldots, \mathbf{x}^k}$，对应的函数值为${\mathbf{g}^{k-m_k+1}, \ldots, \mathbf{g}^k}$，其中$\mathbf{g}^i = g(\mathbf{x}^i)$，$m_k = \min(m, k)$为实际使用的历史窗口长度（$m$为预设的最大记忆深度）。Anderson加速通过求解如下带等式约束的优化问题来确定最优组合系数：
+其中$g(\cdot)$为迭代函数。定义残差$f(\mathbf{x}) = g(\mathbf{x}) - \mathbf{x}$，则不动点$\mathbf{x}^*$满足${f}(\mathbf{x}^*) = \mathbf{0}$。传统不动点迭代直接使用$\mathbf{x}^{k+1} = {g}(\mathbf{x}^k)$进行更新，每次迭代仅依赖当前点的信息。Anderson加速的创新之处在于充分利用前几次迭代积累的历史信息来构造更优的迭代点。
+它不再局限于单一的当前更新方向，而是通过对多步历史残差进行线性组合，寻找一个能使组合残差范数最小的权重系数，从而获得更接近不动点的搜索方向。这种策略本质上是在不动点迭代框架下引入了一种类似准牛顿方法的加速机制，能够显著提升收敛速度和稳定性。
+设当前已完成$k$次迭代，记历史迭代点为${\mathbf{x}^{k-m_k+1}, \ldots, \mathbf{x}^k}$，对应的函数值为${\mathbf{g}^{k-m_k+1}, \ldots, \mathbf{g}^k}$，其中$\mathbf{g}^i = g(\mathbf{x}^i)$，$m_k = \min(m, k)$为实际使用的历史窗口长度。Anderson加速通过求解如下带等式约束的优化问题来确定最优组合系数：
 \begin{equation}
 \min_{\boldsymbol{\alpha}} \left| \sum_{i=0}^{m_k} \alpha_i \mathbf{f}^{k-m_k+i} \right|^2, \quad \text{s.t.} \quad \sum_{i=0}^{m_k} \alpha_i = 1,
 \end{equation}
-其中$\mathbf{f}^i = \mathbf{g}^i - \mathbf{x}^i$为第$i$次迭代的残差向量。该优化问题的目标是找到一组权重系数$\boldsymbol{\alpha}$，使得历史残差向量的加权组合在欧几里得范数意义下尽可能接近零，从而获得对不动点更准确的估计。
+该优化问题的目标是找到一组权重系数$\boldsymbol{\alpha}$，使得历史残差向量的加权组合在欧几里得范数意义下尽可能接近零，从而获得对不动点更准确的估计。
 
 为高效求解上述约束优化问题，通常引入差分形式以消除等式约束。令$\Delta\mathbf{f}^i = \mathbf{f}^{k-m_k+i} - \mathbf{f}^{k-m_k}$，$\Delta\mathbf{g}^i = \mathbf{g}^{k-m_k+i} - \mathbf{g}^{k-m_k}$，则原问题可转化为无约束的最小二乘问题，其正规方程形式为：
 \begin{equation}
@@ -1094,7 +1032,6 @@ Anderson加速的创新之处在于充分利用前几次迭代积累的历史信
 \end{algorithmic}
 \end{algorithm}
 
-\newpage
 \subsubsection{Anderson算法与ESKF框架的融合实现}
 
 为了将Anderson加速方法引入误差状态卡尔曼滤波框架，需要在不破坏原有滤波器结构的前提下，将迭代加速机制嵌入到状态更新过程中。本节通过流程图对Anderson加速在ESKF后端优化中的具体实现过程进行详细说明。
@@ -1113,6 +1050,7 @@ Anderson加速的创新之处在于充分利用前几次迭代积累的历史信
 ESKF预测阶段与普通的激光-惯性紧耦合LIO系统的预测阶段基本一致，利用IMU数据进行状态传播和协方差预测，这部分内容已在第二章进行详细介绍。不同之处在于，预测后的名义状态$\mathbf{x}^-$和协方差矩阵$\mathbf{P}^-$将作为后续优化的初始值，为Anderson加速模块提供优化的起点。
 
 （2）Anderson加速模块
+
 Anderson加速模块是整个融合架构的核心，其内部通过五个关键组件形成闭环迭代，实现状态的精确估计。
 
 首先进行基本的高斯-牛顿迭代：给定当前状态估计$\mathbf{x}^k$，计算观测残差$\mathbf{r}(\mathbf{x}^k)$及其雅可比矩阵$\mathbf{J}^k$，然后求解正规方程得到更新增量$\Delta\mathbf{x}^k$，进而得到高斯牛顿更新点$\mathbf{g}^k = \mathbf{x}^k + \Delta\mathbf{x}^k$。这一步骤与传统ESKF的单步更新完全一致，保证了算法的兼容性。
@@ -1126,13 +1064,13 @@ Anderson加速模块是整个融合架构的核心，其内部通过五个关键
 最后进行收敛判断：计算当前残差范数$\|\mathbf{r}(\mathbf{x}^{k+1})\|$，若小于预设阈值或达到最大迭代次数$k_{\max}$，则终止迭代并输出最终状态；否则将$\mathbf{x}^{k+1}$作为新的当前点，继续下一轮迭代。
 
 此外为了保障系统在复杂场景下的鲁棒性，融合架构设计了算法回退机制。
-回退机制的触发条件主要包括以下两种情况：一是残差增大，若加速更新后的残差$\|\mathbf{r}(\mathbf{x}^{k+1}_{AA})\|$大于更新前的残差$\|\mathbf{r}(\mathbf{x}^k)\|$，则直接采用GN更新点$\mathbf{x}^{k+1} = \mathbf{g}^k$；这种情况常出现在运动模式突变或环境特征剧烈变化的场景中。二是状态异常，若加速更新后的状态$\mathbf{x}^{k+1}_{AA}$出现非数值（NaN）或无穷大（Inf），则立即回退到GN更新并重置历史缓存，防止错误传播。
+回退机制的触发条件主要包括以下两种情况：一是残差增大，若加速更新后的残差$\|\mathbf{r}(\mathbf{x}^{k+1}_{AA})\|$大于更新前的残差$\|\mathbf{r}(\mathbf{x}^k)\|$，则直接采用高斯牛顿法更新点$\mathbf{x}^{k+1} = \mathbf{g}^k$；这种情况常出现在运动模式突变或环境特征剧烈变化的场景中。二是状态异常，若加速更新后的状态$\mathbf{x}^{k+1}_{AA}$出现非数值（NaN）或无穷大（Inf），则立即回退到高斯牛顿更新并重置历史缓存，防止错误传播。
 
 （3）输出阶段
 
 当Anderson加速模块完成迭代优化后，进入状态输出阶段。此时输出最终的状态估计$\mathbf{x}^+$以及后验协方差矩阵$\mathbf{P}^+$。需要注意的是，协方差更新仅在迭代收敛后执行一次，而非在每次迭代中都进行更新。这是因为迭代优化本质上是对同一观测数据的反复利用，重复更新协方差会导致信息增益被多次计入，破坏滤波器的一致性。最终的状态估计$\mathbf{x}^+$和协方差$\mathbf{P}^+$作为当前时刻的输出，并传递给下一时刻的预测步骤。
 
-通过上述流程设计，Anderson加速与ESKF框架实现了深度融合。该方案在保持ESKF原有结构和理论基础的前提下，通过引入迭代优化和历史信息利用，显著提升了后端优化的收敛速度和估计精度。同时，完善的回退机制确保了系统在各种复杂场景下的鲁棒性，使其具备良好的工程实用价值。
+通过上述流程设计，Anderson加速与ESKF框架实现了深度融合。该方案在保持ESKF原有结构和理论基础的前提下，通过引入迭代优化和历史信息利用，显著提升了后端优化的收敛速度和估计精度。同时，回退机制确保了系统在各种复杂场景下的鲁棒性，使其具备良好的工程实用价值。
 
 \subsection{仿真实验与结果分析}
 本节通过实验对第三章所提出算法进行验证，首先在NCLT数据集上评估剪枝策略对最近邻搜索效率的提升效果；其次分析Anderson加速方案在迭代收敛速度与精度方面的表现；最后在标准公开数据集上进行综合性能与定位精度的对比评估，以验证所提方法在整体系统层面的有效性。
@@ -1158,6 +1096,7 @@ Anderson加速模块是整个融合架构的核心，其内部通过五个关键
 
 为全面评估剪枝策略的有效性，实验设置了三组对照方法：基于KD树的传统搜索方法、采用26邻域遍历的常规体素地图方法，以及本课题提出的融合剪枝机制的体素地图方法。在完整数据序列上，对约10万个特征点的最近邻查询性能进行了统计分析，具体数据见表\ref{tab:search_performance}。
 
+表\ref{tab:search_performance}的统计结果显示，相较于KD树方法的14577.5纳秒/点，剪枝体素地图将单点平均KNN查询时间压缩至11045.2纳秒/点，性能提升达24.2\%。
 \begin{table}[H]
 \centering
 \bicaption{三种方法的最近邻搜索性能对比\vspace{1ex}}{Nearest neighbor search performance comparison}
@@ -1174,8 +1113,6 @@ KD树 & 14577.5 & / & / & / & / & - \\
 \end{tabular}
 \end{table}
 
-表\ref{tab:search_performance}的统计结果显示，相较于KD树方法的14577.5纳秒/点，剪枝体素地图将单点平均KNN查询时间压缩至11045.2纳秒/点，性能提升达24.2\%。
-
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\textwidth]{img/search_time_comparison.png}
@@ -1188,7 +1125,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 从表\ref{tab:search_performance}的数据来看，剪枝体素地图在约284万次体素检查中剔除了64万个体素，剪枝率为22.54\%。
 在排序时间方面，剪枝体素地图的平均NTH时间为273.9纳秒/点，比普通体素地图的297.8纳秒/点略快。这是因为剪枝减少了候选点的数量。
 
-总的来说，剪枝策略通过简单的几何判断减少了体素访问次数。在本实验的参数配置下，本论文提出方法实现了22.54\%的剪枝率和24.2\%的搜索效率提升，提高了激光里程计的实时性能。
+总的来说，剪枝策略通过简单的几何判断减少了体素访问次数。在本实验的参数配置下，本论文提出方法实现了22.54\%的剪枝率和24.2\%的搜索效率提升。
 
 
 \subsubsection{基于Anderson迭代加速的迭代收敛性能评估}
@@ -1268,8 +1205,7 @@ KD树 & 14577.5 & / & / & / & / & - \\
 
 在验证了快速剪枝体素地图与Anderson加速各自的性能表现后，本节将二者整合至完整的激光-惯性里程计框架，通过多组数据集测试评估系统的综合表现。选用FAST-LIO2作为对照基准，在NCLT数据集的五条典型轨迹上开展对比实验，验证本课题算法的有效性和实用性。
 
-% 算法在ubuntu22.04系统上以离线方式运行。算法运行参数配置如下：体素地图的空间分辨率设定为0.5米，最近邻检索范围设为0.3米；Anderson加速保留的历史信息深度取3。实验选取的五条测试轨迹覆盖了多种环境类型和运动特征，详细信息列于表\ref{tab:nclt_sequences}。
-算法在ubuntu22.04系统上以离线方式运行，实验选取的五条测试轨迹覆盖了多种环境类型和运动特征，详细信息列于表\ref{tab:nclt_sequences}。
+算法在Ubuntu22.04系统上以离线方式运行，实验选取的五条测试轨迹覆盖了多种环境类型和运动特征，详细信息列于表\ref{tab:nclt_sequences}。
 \begin{table}[H]
 \centering
 \bicaption{NCLT数据集测试轨迹基本信息\vspace{1ex}}{Basic information of NCLT test trajectories}
@@ -2300,7 +2236,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
 
 \subsubsection{基于校园数据集的定位与建图}
 
-为验证本课题算法在真实校园环境下的定位精度与建图质量，对四条实验轨迹进行了定位与建图效果评估。实验中，算法实时输出位姿估计与点云地图并于RViz2中可视化；实验结束后导出稠密点云地图，以评估其完整性与一致性。实验结果可以看出算法能够在校园复杂动态场景中稳定运行，轨迹平滑连续，地图结构清晰。以下分别展示四条轨迹的单独轨迹图、RViz实时运行效果以及导出的点云地图结果。
+为验证本课题算法在真实校园环境下的定位效果与建图质量，对四条实验轨迹进行了定位与建图效果评估。实验中，算法实时输出位姿估计与点云地图并于RViz2中可视化；实验结束后导出稠密点云地图，以评估其完整性与一致性。实验结果可以看出算法能够在校园复杂动态场景中稳定运行，轨迹平滑连续，地图结构清晰。以下分别展示四条轨迹的单独轨迹图、RViz实时运行效果以及导出的点云地图结果。
 
 % ==================== 轨迹1 ====================
 \begin{figure}[H]
@@ -2415,10 +2351,10 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \label{fig:traj4_mapping}
 \end{figure}
 
-从以上四条轨迹的实验结果可以看出，本课题所集成的算法系统在四种不同的校园路况下均能够稳定运行。无论是在较空旷的直路还是在人车较多的弯道区域，算法都能连续、平滑地输出当前车辆的位姿，并且构建出的点云地图整体结构也十分清晰，没有出现明显的地图错位或重叠现象。这表明所提算法在真实的校园复杂环境中具备良好的实际部署与建图能力。
+从以上四条轨迹的实验结果可以看出，本课题集成的算法系统在不同校园路况下均能稳定运行。无论是在较空旷的直路还是在人车较多的弯道区域，系统都能连续输出车辆位姿，并且构建出的点云地图整体结构也十分清晰，没有出现明显的地图错位或重叠现象。这表明所提算法在真实的校园复杂环境中具备良好的实际部署与建图能力。
 \subsubsection{动态物体识别与静态地图对比}
 
-为评估本课题动态物体识别算法在真实校园环境下的实际表现，本节从两个维度对实验结果进行深入分析：一是动态物体的识别效果，重点剖析典型的正确识别案例与误识别案例产生的原因；二是动态物体去除前后的静态地图质量对比。通过上述详尽的定性分析，可以客观评估本课题算法在复杂实车部署场景中的有效性与潜在的局限性。
+为评估动态物体识别算法在真实校园环境下的表现，本节主要从两个方面进行分析：一是动态物体的识别效果，重点剖析典型的正确识别案例与误识别案例产生的原因；二是动态物体去除前后的静态地图质量对比。通过上述详尽的定性分析，可以客观评估本课题算法在复杂实车部署场景中的有效性与潜在的局限性。
 
 \begin{figure}[htbp]
     \centering
@@ -2428,7 +2364,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \label{fig:dynamic_result1}
 \end{figure}
 
-图~\ref{fig:dynamic_result1}展示了运动中的电动车在相邻帧间的跟踪结果。绿色包围盒为当前帧的物体检测结果，蓝色包围盒为上一帧对应目标的投影位置。通过连续帧之间在世界坐标系下产生明显的位置偏移，目标被算法稳定捕获并正确判定为动态物体。这种基于多帧数据关联的策略能够有效滤除环境中的短时测量噪声。然而，图中红色标注区域也暴露出了一类典型误识别情况：当动态目标与激光雷达距离过近时，由于激光射线发散角的原因，导致目标表面的反射点云密度异常偏高且分布极度不均匀，使得局部点云的形态不再满足预先设定的尺寸与形态几何约束，从而偶尔出现漏检或因长宽比异常而导致的错误分类。
+图~\ref{fig:dynamic_result1}展示了运动中的电动车在相邻帧间的跟踪结果。绿色包围盒为当前帧的物体检测结果，蓝色包围盒为上一帧对应目标的投影位置。由于目标在连续帧之间存在明显位移，算法能够较稳定地将其判定为动态物体，说明多帧数据关联对抑制短时噪声是有效的。然而，图中红色标注区域也暴露出了一类典型误识别情况：当动态目标与激光雷达距离过近时，受激光束发散角影响，目标表面的点云密度会明显升高且分布不均，使得局部点云的形态不再满足预先设定的尺寸与形态几何约束，从而偶尔出现漏检或因长宽比异常而导致的错误分类。
 
 \begin{figure}[H]
     \centering
@@ -2438,17 +2374,17 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \label{fig:dynamic_result2}
 \end{figure}
 
-在结构化程度较低、人机混行的复杂场景中，点云聚类常常面临形态模糊的考验。图~\ref{fig:dynamic_result2}具体展示了两类常见的误识别现象。一是骑行状态下的电动车问题：由于骑手与车辆呈现紧密的物理连接，整体点云轮廓被提取为一个单一聚类，其尺寸长宽比例接近小型轿车，因此被尺寸过滤模块错误归类为车辆类别；二是行人过密聚集问题：当多名行人相距较近（如结伴行走或驻足交谈）时，距离阈值聚类算法容易将他们合并为同一簇群，使得整体点云在尺寸和形状上均超出单人行人的几何约束范围，进而同样被误判为车辆或直接作为异形物体抛弃。上述两类情况从本质上均源于点云聚类阶段不可避免的过合并问题，这也是当前基于纯几何特征的目标识别方法在处理高动态复杂场景下面临的共性挑战。
+在结构化程度较低、人机混行的复杂场景中，点云聚类更容易出现形态混叠。图~\ref{fig:dynamic_result2}具体展示了两类常见的误识别现象。一是骑行状态下的电动车问题：由于骑手与车辆呈现紧密的物理连接，点云往往被合并为单一聚类，其长宽比例接近小型轿车，因此容易被尺寸过滤模块误判为车辆；二是行人过密聚集问题：当多名行人相距较近时，距离阈值聚类算法容易将他们合并为同一簇群，使得整体点云在尺寸和形状上均超出单人行人的几何约束范围，进而同样被误判为车辆或直接作为异形物体抛弃。这两类问题都与聚类阶段的过合并现象有关，这也是当前基于纯几何特征的目标识别方法在处理高动态复杂场景下面临的共性挑战。
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.95\textwidth]{img/识别结果1.png}
     \bicaption{正确识别结果与环境噪声误识别对比\vspace{1ex}}
-    {Comparison of correct detection and environmental moise misdetection}
+    {Comparison of correct detection and environmental noise misdetection}
     \label{fig:dynamic_result3}
 \end{figure}
 
-图~\ref{fig:dynamic_result3}进一步展示了正确识别与环境误识别并存的典型场景。图中，绿色包围盒精准捕捉并正确标注了远处的动态车辆与行人目标，证明算法具备在大范围内锁定标准目标的优良性能。然而，校园场景往往充斥着大量形状不规则的植被干扰。从图中可以看出，部分树干与低矮灌木丛的激光点云在形态（如垂直分布的圆柱体结构）上与独立行人高度相似，导致聚类算法将部分树干直接误判为行人，一些零散的灌木丛也被错误打包并标注为行人目标。此类环境静态噪声的误识别在树木密集的校园干道或公园场景下尤为常见，后续可通过引入多帧时序静止状态检验或进一步结合语义分割网络来作为补充优化方向。
+图~\ref{fig:dynamic_result3}进一步展示了正确识别与环境误识别并存的典型场景。图中，绿色包围盒能够较准确地标出远处的动态车辆与行人，说明算法对常规目标具有较好的检测能力。然而，校园场景往往充斥着大量形状不规则的植被干扰。从图中可以看出，部分树干与低矮灌木丛的激光点云在形态上与独立行人高度相似，导致聚类算法将部分树干直接误判为行人，一些零散的灌木丛也被错误打包并标注为行人目标。此类环境静态噪声的误识别在树木密集的校园干道或公园场景下尤为常见，后续可通过增加多帧静止性约束或结合轻量级语义信息进一步缓解。
 图~\ref{fig:traj1_map_compare}展示了轨迹1的静态地图前后对比结果。
 
 \begin{figure}[H]
@@ -2468,7 +2404,7 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
     \label{fig:traj1_map_compare}
 \end{figure}
 
-为进一步说明动态物体去除对建图质量的影响，本节选取轨迹1和轨迹4的点云地图进行前后对比。实验中分别导出了动态物体去除前后的稠密点云地图，并在相同视角下进行可视化。同时，将整体地图与局部细节图上下组合显示，以便直观观察动态干扰伪影的减少情况。
+为进一步说明动态物体去除对建图质量的影响，本节选取轨迹1和轨迹4的点云地图进行前后对比。实验中分别导出了动态物体去除前后的稠密点云地图，并在相同视角下进行可视化。同时，将整体地图与局部细节图上下组合显示，以便直观观察动态干扰伪影的变化。
 图~\ref{fig:traj4_map_compare}展示了轨迹4的静态地图前后对比结果。
 
 \begin{figure}[H]
@@ -2490,7 +2426,10 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
 
 从轨迹1和轨迹4的地图对比可以看出，动态物体去除前后整体点云地图结构保持一致，而局部放大区域中，去除后动态干扰伪影明显减少，静态环境特征更为清晰。
 \subsection{本章小结}
-本章围绕激光-惯性紧耦合LIO系统开展了软硬件集成与实车实验验证。首先搭建了以Autolabor Pro为载体的实物测试平台，并完成了雷达和IMU之间的外参标定；随后基于ROS2框架构建了软件系统架构。在华东理工大学校园内选取包含动态干扰与结构化环境的轨迹进行了实车部署实验。结果表明，本课题算法能够稳定输出连续平滑的位姿轨迹，并构建出结构清晰的点云地图，验证了算法在真实场景下的有效性。
+% 本章围绕激光-惯性紧耦合LIO系统开展了软硬件集成与实车实验验证。首先搭建了以Autolabor Pro为载体的实物测试平台，并完成了雷达和IMU之间的外参标定；随后基于ROS2框架构建了软件系统架构。在华东理工大学校园内选取包含动态干扰与结构化环境的轨迹进行了实车部署实验。结果表明，本课题算法能够稳定输出连续平滑的位姿轨迹，并构建出结构清晰的点云地图，验证了算法在真实场景下的有效性。
+
+本章围绕激光-惯性紧耦合 LIO 系统开展了软硬件集成与实车实验验证。首先搭建了以 Autolabor Pro 为载体的实物测试平台，并完成了激光雷达与 IMU 之间的外参标定；随后基于 ROS2 框架完成了系统集成。在华东理工大学校园内选取包含动态干扰和结构化道路的轨迹进行了实车部署实验。结果表明，系统能够稳定输出连续位姿，并构建出结构较为清晰的点云地图。四条校园轨迹的实验结果说明，本文提出的高效里程计模块能够满足实车运行过程中的实时性需求，动态物体识别模块也能够在多数场景下对行人、电动车等目标进行有效筛除。虽然在目标距离过近、多人聚集和植被密集等情况下仍会出现局部误识别，但从动态目标识别结果与静态地图前后对比来看，本文方法已经能够在真实场景下改善地图质量并提升系统可用性。
+
 \newpage
 
 
@@ -2498,30 +2437,27 @@ Ubuntu 22.04作为长期支持版本，具有完善的驱动生态和开发环�
 \section{总结与展望}
 \subsection{全文总结}
 
-本课题围绕激光-惯性紧耦合系统的实时性与动态场景适应性问题，开展了从理论分析、算法改进到系统集成与实车验证的系统性研究。针对传统LIO算法在高频迭代时的计算效率瓶颈以及复杂动态环境中动态物体干扰导致的建图退化问题，本课题分别从地图维护机制、状态估计加速策略以及动态物体识别三个层面提出改进方法，并完成了软硬件一体化平台搭建与校园环境下的实车实验验证。
-本课题的核心研究工作可归纳为以下几个方面：
+本文围绕激光-惯性紧耦合系统的实时性和动态环境适应性开展研究，重点针对传统 LIO 在近邻搜索、状态更新和动态点干扰方面的不足，完成了算法设计、系统集成和实车验证。全文的主要工作可归纳如下。
 
-(1) 在高效里程计算法设计方面，针对体素地图维护中冗余计算开销较大的问题，提出基于快速剪枝策略的体素地图维护方法，通过利用体素边界几何特征对无效体素进行快速剔除，有效降低了近邻点查找的计算复杂度。同时，将Anderson迭代加速技术与误差状态卡尔曼滤波框架相融合，在保证估计精度的前提下显著提升了状态更新的收敛速度。仿真实验结果表明，所提出的剪枝策略与Anderson加速机制在系统运行效率上取得了明显改善，为后续实车部署提供了高效的基础框架。
+(1) 面向高效里程计算法设计，提出了基于快速剪枝策略的体素地图维护方法。该方法利用体素边界的几何关系提前剔除无效候选体素，降低了近邻搜索和残差构建的计算开销。同时，将 Anderson 迭代加速引入误差状态卡尔曼滤波更新过程，在保持原有估计框架不变的前提下减少了状态更新迭代次数。实验结果表明，这两项改进能够在不明显损失精度的情况下提升系统运行效率。
 
-(2) 在动态物体识别算法设计方面，针对激光点云在动态场景下的干扰问题，提出了一种基于几何标签一致性与先验约束的动态物体识别方法。首先通过距离图标签一致性实现地面与非地面点的有效分离，并基于标签边界进行连通域聚类以提取候选物体簇；随后结合包围盒拟合与几何先验完成物体类型初步判定，并引入帧间数据关联机制，在全局坐标系下通过多帧运动一致性验证实现动静态物体的可靠区分。该模块为后续动态干扰剔除提供了必要的几何与运动依据。
+(2) 面向动态环境中的点云干扰问题，提出了一种基于几何标签一致性与先验约束的动态物体识别方法。该方法首先通过距离图和地面标签提取候选目标，再结合两阶段聚类、包围盒拟合和帧间数据关联实现动静态判定。实验结果表明，该方法能够较好地识别车辆和行人等动态目标，并减轻动态点对建图与定位的影响。
 
-(3) 在算法集成与实车实验验证方面，基于Autolabor Pro移动机器人平台，完成了Velodyne VLP-16激光雷达与WHEELTEC N100 IMU的硬件集成与外参标定，并依托Ubuntu 22.04与ROS2框架构建了完整的软件系统架构。在华东理工大学校园内选取多条包含动态干扰的轨迹开展了实车部署实验，分别对高效里程计模块、动态物体识别模块以及整体系统的定位与建图效果进行了测试。实验结果显示，本课题提出的改进算法能够在真实校园动态环境中稳定运行，输出连续平滑的位姿轨迹并构建结构较为清晰的点云地图，验证了各模块的工程可行性与集成有效性，为LIO系统在复杂场景下的实际应用积累了经验。
+(3) 面向工程部署，完成了基于 Autolabor Pro 平台的软硬件系统集成，并在校园动态场景下开展实车实验。实验结果表明，本文提出的算法能够稳定输出位姿并构建较为清晰的点云地图，验证了各模块的可行性与整体集成效果。
 
-总体而言，本课题通过对LIO系统中计算效率与动态适应性问题的针对性改进，完成了一套从算法设计到实车验证的完整工作流程。尽管在复杂动态场景下的整体性能仍有进一步提升空间，但所开展的平台搭建、算法实现与实验验证等工作为后续研究提供了坚实的实践基础。
+总体来看，本文针对 LIO 系统的计算效率和动态环境适应性进行了较为系统的改进，形成了从算法设计到实车验证的完整技术流程。虽然在复杂动态场景下仍有进一步优化空间，但现有工作已为后续研究和工程应用提供了较为扎实的基础。
 
 \subsection{工作展望}
-本课题围绕激光-惯性紧耦合系统的实时性提升与动态场景适应性问题，开展了从算法改进到软硬件集成与实车验证的系统性工作。虽然本课题在高效地图维护、状态估计加速以及动态物体识别等方面取得了一定进展，并在校园真实环境中完成了部署验证，但受限于当前点云稀疏性、传感器噪声以及复杂动态干扰等因素，整体性能仍有进一步提升空间。未来可从以下几个方面继续深入研究：
+本文在高效地图维护、状态更新加速和动态物体识别等方面取得了一定进展，并完成了校园场景下的部署验证。但受限于点云稀疏性、传感器噪声和复杂动态干扰等因素，系统性能仍有进一步提升空间。后续工作可从以下几个方面继续展开。
 
+(1) 在地图维护与计算效率方面，虽然快速剪枝体素地图和 Anderson 迭代加速降低了计算开销，但在长时间、大范围运行条件下，地图一致性维护与累计误差仍需进一步优化。后续可尝试引入自适应体素分辨率机制，或结合滑动窗口与全局因子图优化，在实时性和全局一致性之间取得更好的平衡。
 
-(1) 在地图维护与计算效率方面，虽然快速剪枝体素地图与Anderson迭代加速策略有效降低了计算开销，但在大规模长时间运行时，地图一致性维护与累计误差仍需优化。后续可探索自适应体素分辨率机制，或结合滑动窗口与全局因子图优化，进一步平衡实时性与全局一致性，同时研究在边缘计算设备上的轻量化部署方案，以适应更广泛的嵌入式机器人平台。
+(2) 在动态物体识别方面，本文方法主要依赖几何先验和多帧运动一致性，具备无需训练数据、计算开销较低的优势，但在目标过近、目标相互遮挡或多人聚集等情况下仍会出现误检与漏检。后续可考虑加入更稳定的时序约束，或引入轻量级语义信息，提高复杂场景下的识别可靠性。
 
-(2) 在动态物体识别算法设计方面，提出了一种基于几何标签一致性与先验约束的动态物体识别方法，实现了在未知动态场景下对运动物体的可靠检测。该方法的核心贡献在于：以距离图标签一致性为基础完成点云的稳健分割，以几何先验约束替代数据驱动的分类器实现轻量化物体类型判定，并通过全局坐标系下的多帧运动一致性验证有效抑制了单帧误检。相较于基于深度学习的方法，该方案无需训练数据且计算开销低，在保证识别可靠性的前提下具备更强的场景泛化能力。
+(3) 在多传感器融合与系统鲁棒性方面，当前系统主要依赖激光雷达与 IMU 的紧耦合框架，对轮速计、GNSS 等传感器的利用仍不充分。后续可进一步研究多传感器融合机制，并结合故障检测与切换策略，提高系统在恶劣天气、强振动或局部传感器失效条件下的稳定性。
 
-(3) 在多传感器融合与系统鲁棒性方面，当前主要依赖Velodyne VLP-16激光雷达与IMU的紧耦合框架，对轮速计、GNSS等额外传感器的融合利用尚不充分。未来可引入多模态传感器融合框架，设计更灵活的QoS策略与故障检测机制，提升系统在恶劣天气、强烈振动或部分传感器失效场景下的容错能力与长期稳定性。
+(4) 在工程验证方面，本文实车实验主要在校园场景下开展，任务持续时间和环境复杂度仍然有限。后续可将测试扩展到城市道路、室内外混合场景以及更长时间的连续运行任务中，以进一步评估算法在真实工程条件下的泛化能力和应用价值。
 
-(4) 在大规模场景验证与工程应用方面，本课题实车实验主要在校园有限轨迹下开展，场景复杂度与任务持续时间仍有局限。后续可扩展至城市道路、室内外混合等更具挑战性的环境，进行长时间、大范围实车测试，同时探索算法在多机器人协作建图或SLAM中的应用潜力，为实际工程化部署（如无人配送、巡检机器人等）提供更全面的验证与优化依据。
-
-通过上述方向的持续改进，相信本课题提出的LIO系统改进方法能够在实时性、鲁棒性与实用性上获得进一步突破。
 \newpage
 
 
